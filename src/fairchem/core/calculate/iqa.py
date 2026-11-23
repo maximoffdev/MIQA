@@ -65,14 +65,12 @@ def _get_graph_params(
     return radius, max_neigh
 
 
-
-
 def _get_dim(task: Any) -> int:
     d = task.out_spec.get("dim", [1])
     return d[0] if isinstance(d, (list, tuple)) and d else 1
 
 
-def _slice_by_property(
+def slice_by_property(
     pred: dict[str, torch.Tensor],
     tasks: list,
     natoms: int,
@@ -167,7 +165,7 @@ def predict_iqa_pkl(
 
         natoms = int(data.natoms.item())
         nedges = int(data.nedges.item())
-        sliced = _slice_by_property(
+        sliced = slice_by_property(
             pred, predict_unit.dataset_to_tasks[task_name], natoms, nedges
         )
         predictions = {k: _to_list(v) for k, v in sliced.items()}
@@ -202,9 +200,7 @@ class IQACalculator(Calculator):
 
         self.predictor = predict_unit
         self.task_name = _get_task_name(predict_unit, task_name)
-        self.radius, self.max_neigh = _get_graph_params(
-            predict_unit, radius, max_neigh
-        )
+        self.radius, self.max_neigh = _get_graph_params(predict_unit, radius, max_neigh)
         self.molecule_cell_size = molecule_cell_size
 
         self.implemented_properties = [
@@ -231,7 +227,7 @@ class IQACalculator(Calculator):
 
         natoms = int(data.natoms.item())
         nedges = int(data.nedges.item())
-        sliced = _slice_by_property(
+        sliced = slice_by_property(
             pred, self.predictor.dataset_to_tasks[self.task_name], natoms, nedges
         )
         self.results = {k: v.detach().cpu().numpy() for k, v in sliced.items()}

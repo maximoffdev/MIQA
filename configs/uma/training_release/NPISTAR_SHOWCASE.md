@@ -633,12 +633,32 @@ Rank partial correlation with ΔG_exp, controlling for contact distance and exo 
       | POG | 3B0S | −3.25 |
       | OOG | 1WZB | −3.56 |
 
-    - Group V_xc: −7.6 to −8.0 (PPG), −8.25 (POG), −8.95 (OOG). Group V_cl is more
-      repulsive with Hyp: +4.2 to +4.6 → +4.8 → +5.2.
+    - Group V_xc: −7.6 to −8.0 (PPG), −8.25 (POG), −8.95 (OOG).
     - Inside one crystal (3A19, OOG guest in PPG), Hyp at Yaa vs Pro at Yaa:
-      V_xc −0.32, group V_xc −0.58, group V_cl +0.69.
-    - So Hyp strengthens the delocalization of the Yaa contact by 0.3–0.6 kcal/mol
-      and weakens its electrostatics: the same pattern as Phases 1–3.
+      V_xc −0.32, group V_xc −0.58.
+    - **Electrostatics by group definition** (Yaa row; see "Pre-submission checks"):
+
+      | Definition | PPG (3 crystals) | POG | OOG | 3A19 Hyp − Pro |
+      |---|---|---|---|---|
+      | C=O V_cl | +4.2 to +4.6 | +4.8 | +5.2 | +0.69 |
+      | C=O V_cl − monopole | −5.8 to −6.0 | −5.8 | −6.2 | +0.19 |
+      | O=C–N–H V_cl | +23.9 to +24.9 | +23.2 | +22.5 | −1.22 |
+      | Plane V_cl | −3.8 to −4.1 | −4.0 | −4.9 | −0.01 |
+      | V_xc (C=O / O=C–N–H / plane) | — | — | — | −0.58 / −1.94 / −2.04 |
+
+    - The earlier statement "Hyp makes the group electrostatics more repulsive" holds
+      only for C=O groups, and comes from their net-charge monopole. Without the
+      monopole the change is +0.19.
+      - For O=C–N–H units, Hyp makes V_cl less repulsive (−1.2).
+      - For near-neutral planes, nothing changes in 3A19, and OOG is slightly more
+        attractive.
+      - Withdrawn.
+    - **Robust:** Hyp at Yaa strengthens the delocalization of the Yaa contact under
+      every definition (within 3A19: −0.6, −1.9, −2.0 kcal/mol; OOG strongest
+      throughout). The sign of the electrostatic change depends on the definition.
+      Note that n = 6 Hyp residues in 3A19.
+    - At the near-neutral plane level, the collagen Yaa contact is electrostatically
+      attractive (V_cl ≈ −4), unlike the globular in-window median (+1.8).
     - **Caveat:** the spread between crystals is of the same order. Thioredoxin
       4HUA/4HU9 vs 4HU7 differ by a median 0.2 kcal/mol per residue (max 2.9) far from
       the mutation, so between-crystal differences below about 0.3 are noise. Only
@@ -706,8 +726,9 @@ Rank partial correlation with ΔG_exp, controlling for contact distance and exo 
   - **Phase 4 reading:**
     - The collagen n→π* contact is real and delocalized: Yaa row, V_xc ≈ −3.2,
       ≈ 1.4 kcal/mol E(2) per contact.
-    - Hyp at Yaa strengthens it slightly in crystals, again through V_xc while V_cl
-      turns more repulsive. In silico this does not hold.
+    - Hyp at Yaa strengthens it slightly in crystals through V_xc, under every group
+      definition. The electrostatic change depends on the definition. In silico the
+      V_xc effect does not hold.
     - The ring substituents' effect on stability runs mainly through pucker
       preorganization of the free residue (gauche effect): it separates
       helix-formers from non-formers. The folded-state contact energy does not, but

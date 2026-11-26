@@ -135,7 +135,7 @@ pps.style_axes(ax_c)
 SERIES = [
     ("Phase 2 OMe esters (water)", "Ac-Xaa-OMe"),
     ("Phase 2 Newberry 1-6", "(thio)amides"),
-    ("Phase 2 acid -> carboxylate (paired dd)", "COOH → COO$^-$"),
+    ("Phase 2 acid -> carboxylate (paired dd)", "COO$^-$ − COOH"),
     ("Phase 2b Pandey all", "4-X-prolines"),
 ]
 c = dep[
@@ -391,9 +391,10 @@ for suffix in ("pdf", "png"):
 charges = pd.read_csv(RESULTS / "03_model_compounds/fragment_charges.csv").set_index(
     "fragment"
 )
+# C=O groups from part A, the same test as panel c
 LEVELS = [  # (dependent_correlations part, x1, x2, fragment, fragment_charges row)
     ("A", "v_xc", "v_cl", "contact atoms O(i−1)···C′(i)", "atoms"),
-    ("B", "group_v_xc", "group_v_cl", "C=O groups", "group"),
+    ("A", "group_v_xc", "group_v_cl", "C=O groups", "group"),
     ("B", "amide_v_xc", "amide_v_cl", "amide units (O=C–N–H)", "amide"),
     ("B", "plane_v_xc", "plane_v_cl", "peptide planes", "plane"),
 ]

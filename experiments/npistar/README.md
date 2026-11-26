@@ -100,6 +100,9 @@ Other tools: RDKit (ETKDGv3, MMFF94); UMA-s-1p1 (Wood, B. M. et al., arXiv:2506.
 PDBFixer/OpenMM (Amber14); gemmi; Gaussian 16 (NBO 3.1); DSSP 4 (Kabsch, W.; Sander, C. *Biopolymers* **1983**,
 22, 2577).
 
+Supplementary data: `python pipeline/package_si_inputs.py <out.zip>` packs `data/` into
+one folder per experiment with a README naming the experiment and its sources.
+
 The K values were transcribed by hand from the papers; check them against the sources
 before publication. Literature PDFs and SI files are not redistributed (they live in
 `$NPISTAR_WORK/literature/`).

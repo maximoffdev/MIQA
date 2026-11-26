@@ -1,54 +1,54 @@
-compound,residue,c_terminus,K_trans_cis,solvent,source
-Ac-Pro-O(-),Pro,carboxylate,0.81,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Pro-OH,Pro,acid,3.77,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Pro-OMe,Pro,methyl ester,4.8,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Aze-O(-),Aze,carboxylate,0.57,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Aze-OH,Aze,acid,1.67,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Pip-O(-),Pip,carboxylate,1.42,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Pip-OH,Pip,acid,2.55,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Gly-O(-),Gly,carboxylate,56,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Gly-OH,Gly,acid,141,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Sar-O(-),Sar,carboxylate,1.0,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Sar-OH,Sar,acid,2.62,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Sar-OMe,Sar,methyl ester,2.8,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Ala-O(-),Ala,carboxylate,62,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Ala-OH,Ala,acid,170,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-MeAla-O(-),MeAla,carboxylate,1.37,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-MeAla-OH,MeAla,acid,3.53,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Phe-O(-),Phe,carboxylate,68,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Phe-OH,Phe,acid,166,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Val-O(-),Val,carboxylate,71,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Val-OH,Val,acid,239,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Ile-O(-),Ile,carboxylate,71,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Ile-OH,Ile,acid,244,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4R)-Flp-O(-),(4R)-Flp,carboxylate,0.91,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4R)-Flp-OH,(4R)-Flp,acid,5.3,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4R)-Flp-OMe,(4R)-Flp,methyl ester,6.8,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-flp-O(-),(4S)-flp,carboxylate,0.68,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-flp-OH,(4S)-flp,acid,2.27,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-flp-OMe,(4S)-flp,methyl ester,2.5,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4R)-Hyp-O(-),(4R)-Hyp,carboxylate,0.95,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4R)-Hyp-OH,(4R)-Hyp,acid,5.2,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4R)-Hyp-OMe,(4R)-Hyp,methyl ester,6.1,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-hyp-O(-),(4S)-hyp,carboxylate,0.82,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-hyp-OH,(4S)-hyp,acid,2.0,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-hyp-OMe,(4S)-hyp,methyl ester,2.4,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-Mep-O(-),(4S)-Mep,carboxylate,1.03,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-Mep-OH,(4S)-Mep,acid,6.24,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-Mep-OMe,(4S)-Mep,methyl ester,7.4,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4R)-Mep-O(-),(4R)-Mep,carboxylate,0.85,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4R)-Mep-OH,(4R)-Mep,acid,3.95,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4R)-Mep-OMe,(4R)-Mep,methyl ester,3.7,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-"Ac-4,4-F2Pro-O(-)","4,4-F2Pro",carboxylate,0.79,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-"Ac-4,4-F2Pro-OH","4,4-F2Pro",acid,2.83,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-"Ac-4,4-F2Pro-OMe","4,4-F2Pro",methyl ester,3.3,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-TfmPro-O(-),(4S)-TfmPro,carboxylate,0.9,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-TfmPro-OH,(4S)-TfmPro,acid,3.59,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(4S)-TfmPro-OMe,(4S)-TfmPro,methyl ester,4.0,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(MeO)Pdc-O(-),(MeO)Pdc,carboxylate,0.18,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-(MeO)Pdc-OH,(MeO)Pdc,acid,0.81,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref"
-Ac-Pro-NHMe,Pro,N-methylamide,3.2,H2O,kubyshkin2016_NJC Table 1
-Ac-(4R)-Mop-OMe,(4R)-Mop,methyl ester,6.7,94:6 D2O/CD3OD,Kotch 2008 (PMC2802593) Table 2
-Ac-Pro-OMe,Pro,methyl ester,3.0,dioxane,DeRider 2002 Table 2
-Ac-(4R)-Flp-OMe,(4R)-Flp,methyl ester,4.0,dioxane,DeRider 2002 Table 2
-Ac-(4S)-flp-OMe,(4S)-flp,methyl ester,1.2,dioxane,DeRider 2002 Table 2
+compound,residue,c_terminus,K_trans_cis,solvent,source,primary_source
+Ac-Pro-O(-),Pro,carboxylate,0.81,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Pro-OH,Pro,acid,3.77,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Pro-OMe,Pro,methyl ester,4.8,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",renner2001
+Ac-Aze-O(-),Aze,carboxylate,0.57,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Aze-OH,Aze,acid,1.67,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Pip-O(-),Pip,carboxylate,1.42,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Pip-OH,Pip,acid,2.55,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Gly-O(-),Gly,carboxylate,56,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Gly-OH,Gly,acid,141,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Sar-O(-),Sar,carboxylate,1.0,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Sar-OH,Sar,acid,2.62,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Sar-OMe,Sar,methyl ester,2.8,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Ala-O(-),Ala,carboxylate,62,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Ala-OH,Ala,acid,170,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-MeAla-O(-),MeAla,carboxylate,1.37,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-MeAla-OH,MeAla,acid,3.53,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Phe-O(-),Phe,carboxylate,68,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Phe-OH,Phe,acid,166,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Val-O(-),Val,carboxylate,71,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Val-OH,Val,acid,239,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Ile-O(-),Ile,carboxylate,71,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Ile-OH,Ile,acid,244,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4R)-Flp-O(-),(4R)-Flp,carboxylate,0.91,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4R)-Flp-OH,(4R)-Flp,acid,5.3,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4R)-Flp-OMe,(4R)-Flp,methyl ester,6.8,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",renner2001
+Ac-(4S)-flp-O(-),(4S)-flp,carboxylate,0.68,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4S)-flp-OH,(4S)-flp,acid,2.27,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4S)-flp-OMe,(4S)-flp,methyl ester,2.5,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",renner2001
+Ac-(4R)-Hyp-O(-),(4R)-Hyp,carboxylate,0.95,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4R)-Hyp-OH,(4R)-Hyp,acid,5.2,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4R)-Hyp-OMe,(4R)-Hyp,methyl ester,6.1,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",shoulders2009
+Ac-(4S)-hyp-O(-),(4S)-hyp,carboxylate,0.82,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4S)-hyp-OH,(4S)-hyp,acid,2.0,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4S)-hyp-OMe,(4S)-hyp,methyl ester,2.4,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",shoulders2009
+Ac-(4S)-Mep-O(-),(4S)-Mep,carboxylate,1.03,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4S)-Mep-OH,(4S)-Mep,acid,6.24,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4S)-Mep-OMe,(4S)-Mep,methyl ester,7.4,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",shoulders2009
+Ac-(4R)-Mep-O(-),(4R)-Mep,carboxylate,0.85,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4R)-Mep-OH,(4R)-Mep,acid,3.95,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4R)-Mep-OMe,(4R)-Mep,methyl ester,3.7,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",shoulders2009
+"Ac-4,4-F2Pro-O(-)","4,4-F2Pro",carboxylate,0.79,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+"Ac-4,4-F2Pro-OH","4,4-F2Pro",acid,2.83,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+"Ac-4,4-F2Pro-OMe","4,4-F2Pro",methyl ester,3.3,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",renner2001
+Ac-(4S)-TfmPro-O(-),(4S)-TfmPro,carboxylate,0.9,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4S)-TfmPro-OH,(4S)-TfmPro,acid,3.59,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(4S)-TfmPro-OMe,(4S)-TfmPro,methyl ester,4.0,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",kubyshkin2015
+Ac-(MeO)Pdc-O(-),(MeO)Pdc,carboxylate,0.18,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-(MeO)Pdc-OH,(MeO)Pdc,acid,0.81,H2O,"kubyshkin2016_NJC Table 2 (water, 298 K); methyl-ester value cites the original ref",
+Ac-Pro-NHMe,Pro,N-methylamide,3.2,H2O,kubyshkin2016_NJC Table 1,
+Ac-(4R)-Mop-OMe,(4R)-Mop,methyl ester,6.7,94:6 D2O/CD3OD,Kotch 2008 (PMC2802593) Table 2,
+Ac-Pro-OMe,Pro,methyl ester,3.0,dioxane,DeRider 2002 Table 2,
+Ac-(4R)-Flp-OMe,(4R)-Flp,methyl ester,4.0,dioxane,DeRider 2002 Table 2,
+Ac-(4S)-flp-OMe,(4S)-flp,methyl ester,1.2,dioxane,DeRider 2002 Table 2,

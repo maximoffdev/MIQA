@@ -12,7 +12,7 @@ Style: paper_plot_style.py (print scale, 183 mm). V_xc = series slot 0, V_cl = s
 controls in CONTEXT grey. Writes figures/fig_main.{pdf,png}, figures/source_data/panel_*.csv
 and figures/table2_group_definitions.{csv,md}.
 
-n->pi* geometry (Newberry 2014): d(O...C') <= 3.22 A and 99 <= angle(O...C'=O) <= 119 deg.
+n->pi* geometry (Bartlett et al. 2010): d(O...C') <= 3.22 A and 99 <= angle(O...C'=O) <= 119 deg.
 """
 
 from __future__ import annotations

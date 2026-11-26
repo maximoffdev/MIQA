@@ -81,24 +81,31 @@ it is compared with.
 
 | File | Content | Source |
 |---|---|---|
-| `data/validation/structures.csv` | 524 held-out test molecules, 57 peptide conformers (file, dataset, formula) | MIQA training data: sum-formula test split; 5smallPeptides (in no split of the paper models) |
+| `data/validation/structures.csv` | 524 held-out test molecules, 57 peptide conformers (file, dataset, formula) | MIQA data set: sum-formula test split; 5smallPeptides (in no split of the paper models): Valdes, H.; Pluháčková, K.; Pitonák, M.; Řezáč, J.; Hobza, P. *Phys. Chem. Chem. Phys.* **2008**, 10, 2747–2757 |
 | `data/nbo/bartlett2013_fragments/*.xyz` | 73 Asn n→π\* fragments (Cartesian coordinates converted from the Z-matrices of the SI Gaussian inputs) | Bartlett, G. J.; Newberry, R. W.; VanVeller, B.; Raines, R. T.; Woolfson, D. N. *J. Am. Chem. Soc.* **2013**, 135, 18682–18688, doi:10.1021/ja4106122 (SI 2, 3) |
 | `data/nbo/bartlett2013_geometry.csv` | fragment list: PDB entry, chain, Asn residue, local/non-local set, O···C distance | same, SI 4 (.xls), via `pipeline/02_nbo_calibration/extract_bartlett_geometry.py` |
 | `data/nbo/m062x_inputs/*.gjf` | Gaussian 16 inputs of 70 fragments: M06-2X/jun-cc-pVDZ SCF with WFX output, then NBO 3.1 with the published keylist | own, from the SI Gaussian inputs via `pipeline/02_nbo_calibration/prepare_nbo_inputs.py` |
 | `data/nbo/nbo_e2_m062x.csv` | NBO E(2) n→π\* (Asn O lone pairs → π\*(C′=O), summed) at M06-2X/jun-cc-pVDZ, with the donor O and acceptor C indices | own, via `pipeline/02_nbo_calibration/extract_nbo_e2.py` |
 | `data/model_compounds/molecules.csv` | 52 compounds: SMILES template, stereo, charge, series | own selection |
-| `data/model_compounds/k_trans_cis.csv` | K_trans/cis of acids, carboxylates, methyl esters (water, 298 K), with source per row | Kubyshkin, V.; Durkin, P.; Budisa, N. *New J. Chem.* **2016**, 40, 5209, doi:10.1039/C5NJ03611A (Table 2; ester values cited there from earlier work). Rows from other papers are listed but not used. |
-| (in `trans_minus_cis_esters_amides.py`) | K_trans/cis of Newberry compounds 1–6 (D₂O) | Newberry, R. W.; VanVeller, B.; Guzei, I. A.; Raines, R. T. *J. Am. Chem. Soc.* **2013**, 135, 7843, doi:10.1021/ja4033583 |
-| `data/model_compounds/pandey_models.csv` | 62 4-substituted prolines as Ac-Xaa-OMe models, K_trans/cis of Ac-TYXN-NH₂ in the series column | Pandey, A. K.; Naduthambi, D.; Thomas, K. M.; Zondlo, N. J. *J. Am. Chem. Soc.* **2013**, 135, 4333, doi:10.1021/ja3109664 |
+| `data/model_compounds/k_trans_cis.csv` | K_trans/cis of acids, carboxylates and methyl esters with solvent, source and, for the esters, the primary source (`primary_source`) | Kubyshkin, V.; Durkin, P.; Budisa, N. *New J. Chem.* **2016**, 40, 5209–5220, doi:10.1039/C5NJ03611A (Table 2; water, 298 K). Its ester values come from Renner, C.; Alefelder, S.; Bae, J. H.; Budisa, N.; Huber, R.; Moroder, L. *Angew. Chem. Int. Ed.* **2001**, 40, 923–925 (Pro, Flp, flp, F₂Pro), Shoulders & Raines 2009 (Hyp, hyp, Mep, mep) and Kubyshkin, V. et al. *Org. Biomol. Chem.* **2015**, 13, 3171–3181 / Kubyshkin, V.; Budisa, N. *Beilstein J. Org. Chem.* **2016**, 12, 589–593 (TfmPro). Ac-(4R)-Mop-OMe: Kotch, F. W.; Guzei, I. A.; Raines, R. T. *J. Am. Chem. Soc.* **2008**, 130, 2952–2953, doi:10.1021/ja800225k (94:6 D₂O/CD₃OD). Dioxane rows (DeRider 2002) are not used. |
+| (in `trans_minus_cis_esters_amides.py`) | K_trans/cis of Newberry compounds 1–6 (D₂O) | Newberry, R. W.; VanVeller, B.; Guzei, I. A.; Raines, R. T. *J. Am. Chem. Soc.* **2013**, 135, 7843–7846, doi:10.1021/ja4033583 |
+| `data/model_compounds/pandey_models.csv` | 62 4-substituted prolines as Ac-Xaa-OMe models, K_trans/cis of Ac-TYXN-NH₂ in the series column | Pandey, A. K.; Naduthambi, D.; Thomas, K. M.; Zondlo, N. J. *J. Am. Chem. Soc.* **2013**, 135, 4333–4363, doi:10.1021/ja3109664 |
 | `data/water/water_box_tip3p.pdb` | equilibrated TIP3P box | OpenMM 8.6.1 (`openmm/app/data/tip3p.pdb`) |
-| `data/proteins/protein_set.csv`, `structures.csv` | 357 selected entries (353 analysed) with resolution, R_free, refinement program, cluster, title, BMRB entry | RCSB PDB (Berman, H. M. et al. *Nucleic Acids Res.* **2000**, 28, 235); RCSB 30 % sequence clusters; BMRB (Hoch, J. C. et al. *Nucleic Acids Res.* **2023**, 51, D368) |
+| `data/proteins/protein_set.csv`, `structures.csv` | 357 selected entries (353 analysed) with resolution, R_free, refinement program, cluster, title, BMRB entry | RCSB PDB (Berman, H. M. et al. *Acta Crystallogr. D* **2002**, 58, 899–907); RCSB 30 % sequence clusters; BMRB (Hoch, J. C. et al. *Nucleic Acids Res.* **2023**, 51, D368–D376, doi:10.1093/nar/gkac1050); crambin 1EJG (Fig. 8d): Jelsch, C. et al. *Proc. Natl. Acad. Sci. USA* **2000**, 97, 3171–3176, doi:10.1073/pnas.97.7.3171 |
 | `data/collagen/structures.csv` | 14 crystal structures (PDB ID, title, primary citation DOI), 15 designed variants, (4R)-Clp monomer | RCSB PDB; primary citations as listed |
-| `data/collagen/tm_shoulders_raines_2009.csv` | T_m of the (Xaa-Yaa-Gly)₁₀ peptides | Shoulders, M. D.; Raines, R. T. *Annu. Rev. Biochem.* **2009**, 78, 929, doi:10.1146/annurev.biochem.77.032207.120833 (Table 2) |
+| `data/collagen/tm_shoulders_raines_2009.csv` | T_m of the (Xaa-Yaa-Gly)₁₀ peptides; whether a variant forms a triple helix | Shoulders, M. D.; Raines, R. T. *Annu. Rev. Biochem.* **2009**, 78, 929–958, doi:10.1146/annurev.biochem.77.032207.120833 (Table 2) |
 | `data/collagen/variants.txt`, `clp_monomer.csv` | variant codes (Xaa, Yaa), Clp monomer SMILES | own |
 
-Other tools: RDKit (ETKDGv3, MMFF94); UMA-s-1p1 (Wood, B. M. et al., arXiv:2506.23971);
-PDBFixer/OpenMM (Amber14); gemmi; Gaussian 16 (NBO 3.1); DSSP 4 (Kabsch, W.; Sander, C. *Biopolymers* **1983**,
-22, 2577).
+Other tools: RDKit (ETKDGv3: Wang, S. et al. *J. Chem. Inf. Model.* **2020**, 60, 2044–2058;
+MMFF94: Halgren, T. A. *J. Comput. Chem.* **1996**, 17, 490–519); UMA-s-1p1 (Wood, B. M. et al.,
+arXiv:2506.23971; OMol25: Levine, D. S. et al., arXiv:2505.08762); ASE (Hjorth Larsen, A. et al.
+*J. Phys. Condens. Matter* **2017**, 29, 273002) with L-BFGS (Liu, D. C.; Nocedal, J. *Math. Program.*
+**1989**, 45, 503–528); PDBFixer/OpenMM with Amber14 (ff14SB: Maier, J. A. et al. *J. Chem. Theory
+Comput.* **2015**, 11, 3696–3713); gemmi; Gaussian 16 with NBO 3.1 (E(2): Reed, A. E.; Curtiss, L. A.;
+Weinhold, F. *Chem. Rev.* **1988**, 88, 899–926); DSSP 4 (mkdssp 4.6.1; Kabsch, W.; Sander, C.
+*Biopolymers* **1983**, 22, 2577–2637); Open Babel (O'Boyle, N. M. et al. *J. Cheminform.* **2011**,
+3, 33). n→π\* geometry (d ≤ 3.22 Å, 99° ≤ θ ≤ 119°): Bartlett, G. J.; Choudhary, A.; Raines, R. T.;
+Woolfson, D. N. *Nat. Chem. Biol.* **2010**, 6, 615–620.
 
 Supplementary data: `python pipeline/package_si_inputs.py <out.zip>` packs `data/` into
 one folder per experiment with a README naming the experiment and its sources.

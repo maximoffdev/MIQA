@@ -23,13 +23,55 @@ from common.paths import DATA, RESULTS, work
 
 W = work()
 BUILT = "built from SMILES (RDKit ETKDGv3, 30 conformers x trans/cis), optimized with UMA-s-1p1"
-K_SOURCES = {
-    "kubyshkin": "Kubyshkin, Durkin, Budisa, New J. Chem. 2016, 40, 5209, doi:10.1039/C5NJ03611A",
-    "kotch": "Kotch, Guzei, Raines, J. Am. Chem. Soc. 2008, 130, 2952, doi:10.1021/ja800225k",
-    "newberry": "Newberry, VanVeller, Guzei, Raines, J. Am. Chem. Soc. 2013, 135, 7843, doi:10.1021/ja4033583",
-    "pandey": "Pandey, Naduthambi, Thomas, Zondlo, J. Am. Chem. Soc. 2013, 135, 4333, doi:10.1021/ja3109664",
+REFERENCES = {
+    "kubyshkin2016": "Kubyshkin, V.; Durkin, P.; Budisa, N. New J. Chem. 2016, 40, 5209-5220, "
+    "doi:10.1039/C5NJ03611A",
+    "kotch2008": "Kotch, F. W.; Guzei, I. A.; Raines, R. T. J. Am. Chem. Soc. 2008, 130, "
+    "2952-2953, doi:10.1021/ja800225k (94:6 D2O/CD3OD)",
+    "newberry2013": "Newberry, R. W.; VanVeller, B.; Guzei, I. A.; Raines, R. T. J. Am. "
+    "Chem. Soc. 2013, 135, 7843-7846, doi:10.1021/ja4033583 (D2O)",
+    "pandey2013": "Pandey, A. K.; Naduthambi, D.; Thomas, K. M.; Zondlo, N. J. J. Am. "
+    "Chem. Soc. 2013, 135, 4333-4363, doi:10.1021/ja3109664 (Ac-TYXN-NH2)",
+    "renner2001": "Renner, C.; Alefelder, S.; Bae, J. H.; Budisa, N.; Huber, R.; "
+    "Moroder, L. Angew. Chem. Int. Ed. 2001, 40, 923-925",
+    "shoulders2009": "Shoulders, M. D.; Raines, R. T. Annu. Rev. Biochem. 2009, 78, "
+    "929-958, doi:10.1146/annurev.biochem.77.032207.120833",
+    "kubyshkin2015": "Kubyshkin, V.; Afonin, S.; Kara, S.; Budisa, N.; Mykhailiuk, P. K.; "
+    "Ulrich, A. S. Org. Biomol. Chem. 2015, 13, 3171-3181 and Kubyshkin, V.; Budisa, N. "
+    "Beilstein J. Org. Chem. 2016, 12, 589-593 (ref. 29 of Kubyshkin 2016)",
 }
-BARTLETT = "Bartlett et al., J. Am. Chem. Soc. 2013, 135, 18682, doi:10.1021/ja4106122 (SI Gaussian inputs)"
+BARTLETT = (
+    "Bartlett, G. J.; Newberry, R. W.; VanVeller, B.; Raines, R. T.; Woolfson, D. N. "
+    "J. Am. Chem. Soc. 2013, 135, 18682-18688, doi:10.1021/ja4106122 (SI Gaussian inputs)"
+)
+C_TERMINUS = {"OMe": "methyl ester", "OH": "acid", "O(-)": "carboxylate"}
+
+
+def k_source(
+    name: str, series: str, residue: str, c_terminus: str, k_table: pd.DataFrame
+) -> str:
+    """Source of the K_trans/cis the analysis uses for this compound (the row that
+    trans_minus_cis_*.py selects; dioxane values are not used)."""
+    if series.startswith("newberry"):
+        return REFERENCES["newberry2013"]
+    if series.startswith("pandey"):
+        return REFERENCES["pandey2013"]
+    row = k_table[
+        (k_table.residue == residue)
+        & (k_table.c_terminus == C_TERMINUS[c_terminus])
+        & (k_table.solvent != "dioxane")
+    ]
+    if len(row) != 1:
+        raise ValueError(f"{name}: {len(row)} K rows")
+    row = row.iloc[0]
+    if row.source.startswith("kubyshkin2016"):
+        primary = row.primary_source
+        return REFERENCES["kubyshkin2016"] + (
+            f" (Table 2), value from {REFERENCES[primary]}" if primary else " (Table 2)"
+        )
+    if row.source.startswith("Kotch 2008"):
+        return REFERENCES["kotch2008"]
+    raise ValueError(f"{name}: unknown K source {row.source!r}")
 
 
 def n_minima(path: Path) -> int:
@@ -74,6 +116,7 @@ k_esters = pd.read_csv(
 k_pandey = pd.read_csv(
     RESULTS / "03_model_compounds/pandey_trans_minus_cis.csv", index_col=0
 )
+k_rows = pd.read_csv(DATA / "model_compounds/k_trans_cis.csv", keep_default_na=False)
 
 
 def sanitize(name: str) -> str:
@@ -87,7 +130,6 @@ for frame, minima_dir in ((mol, "phase2"), (pandey, "phase2b")):
         k_table = k_pandey if minima_dir == "phase2b" else k_esters
         k = k_table.K.get(key, float("nan")) if "K" in k_table else float("nan")
         series = str(r.series)
-        source = next((s for tag, s in K_SOURCES.items() if tag in series.lower()), "")
         rows.append(
             {
                 "name": r.name,
@@ -98,7 +140,11 @@ for frame, minima_dir in ((mol, "phase2"), (pandey, "phase2b")):
                 "cip": r.cip,
                 "total_charge": r.total_charge,
                 "k_trans_cis": k,
-                "k_source": source if pd.notna(k) else "",
+                "k_source": k_source(
+                    r.name, series, r.residue, getattr(r, "c_terminus", "OMe"), k_rows
+                )
+                if pd.notna(k)
+                else "",
                 "uma_minima": n_minima(W / minima_dir / "minima" / f"{key}.csv"),
                 "structures": BUILT,
             }
@@ -202,7 +248,7 @@ for r in tm.itertuples():
             "resolution_a": "",
             "tm_c": r.reported,
             "source": "built on 3B0S chains A-C, 4 pucker combinations, relaxed with UMA-s-1p1; "
-            "T_m: Shoulders & Raines, Annu. Rev. Biochem. 2009, 78, 929, Table 2",
+            f"T_m: {REFERENCES['shoulders2009']} (Table 2)",
         }
     )
 rows.append(

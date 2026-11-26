@@ -27,10 +27,11 @@ FOLDERS = [
             "DFT-IQA labels (M06-2X/jun-cc-pVDZ, AIMAll) are part of the MIQA data set.",
             "Source data sets: OM25: Levine, D. S. et al. arXiv:2505.08762 (2025). "
             "S66, S66x8: Řezáč, J.; Riley, K. E.; Hobza, P. J. Chem. Theory Comput. 2011, "
-            "7, 2427, doi:10.1021/ct2002946. JSCH-2005: Jurečka, P.; Šponer, J.; Černý, J.; "
-            "Hobza, P. Phys. Chem. Chem. Phys. 2006, 8, 1985, doi:10.1039/B600027D. "
-            "S26-extra, elektronn_fragments, 5smallPeptides: see the description of the "
-            "MIQA data set.",
+            "7, 2427-2438. JSCH-2005: Jurečka, P.; Šponer, J.; Černý, J.; Hobza, P. Phys. "
+            "Chem. Chem. Phys. 2006, 8, 1985-1993. 5smallPeptides: Valdes, H.; Pluháčková, "
+            "K.; Pitonák, M.; Řezáč, J.; Hobza, P. Phys. Chem. Chem. Phys. 2008, 10, "
+            "2747-2757. S26-extra, elektronn_fragments: see the description of the MIQA "
+            "data set.",
         ],
     ),
     (
@@ -48,7 +49,7 @@ FOLDERS = [
             "converted from the Z-matrices of the published Gaussian inputs; "
             "bartlett2013_geometry.csv: fragment list and O···C distances. Source: Bartlett, "
             "G. J.; Newberry, R. W.; VanVeller, B.; Raines, R. T.; Woolfson, D. N. J. Am. "
-            "Chem. Soc. 2013, 135, 18682, doi:10.1021/ja4106122 (SI 2-4).",
+            "Chem. Soc. 2013, 135, 18682-18688, doi:10.1021/ja4106122 (SI 2-4).",
             "m062x_inputs/*.gjf: Gaussian 16 inputs of 70 fragments (M06-2X/jun-cc-pVDZ, "
             "NBO 3.1 with the published keylists); nbo_e2_m062x.csv: the resulting n→π* "
             "E(2) (this work). Three published inputs are broken and were not run "
@@ -66,16 +67,25 @@ FOLDERS = [
         ],
         [
             "molecules.csv, pandey_models.csv: compounds as SMILES templates with "
-            "stereochemistry and charge (this work); conformers built with RDKit (ETKDGv3, "
-            "MMFF94) and optimized with UMA-s-1p1 (Wood, B. M. et al. arXiv:2506.23971). "
-            "structures.csv: every compound with its K_trans/cis and source.",
+            "stereochemistry and charge (this work); conformers built with RDKit (ETKDGv3: "
+            "Wang, S. et al. J. Chem. Inf. Model. 2020, 60, 2044-2058; MMFF94: Halgren, "
+            "T. A. J. Comput. Chem. 1996, 17, 490-519) and optimized with UMA-s-1p1 (Wood, "
+            "B. M. et al. arXiv:2506.23971). structures.csv: every compound with the "
+            "K_trans/cis used and its source.",
             "K_trans/cis: Kubyshkin, V.; Durkin, P.; Budisa, N. New J. Chem. 2016, 40, "
-            "5209, doi:10.1039/C5NJ03611A (Table 2, acids, carboxylates, methyl esters). "
-            "Newberry, R. W.; VanVeller, B.; Guzei, I. A.; Raines, "
-            "R. T. J. Am. Chem. Soc. 2013, 135, 7843, doi:10.1021/ja4033583 ((thio)amides). "
-            "Pandey, A. K.; Naduthambi, D.; Thomas, K. M.; Zondlo, N. J. J. Am. Chem. Soc. "
-            "2013, 135, 4333, doi:10.1021/ja3109664 (4-substituted prolines, measured in "
-            "Ac-TYXN-NH2).",
+            "5209-5220 (Table 2: acids, carboxylates, methyl esters). Its methyl-ester "
+            "values come from Renner, C.; Alefelder, S.; Bae, J. H.; Budisa, N.; Huber, R.; "
+            "Moroder, L. Angew. Chem. Int. Ed. 2001, 40, 923-925; Shoulders, M. D.; Raines, "
+            "R. T. Annu. Rev. Biochem. 2009, 78, 929-958; Kubyshkin, V.; Afonin, S.; Kara, "
+            "S.; Budisa, N.; Mykhailiuk, P. K.; Ulrich, A. S. Org. Biomol. Chem. 2015, 13, "
+            "3171-3181 and Kubyshkin, V.; Budisa, N. Beilstein J. Org. Chem. 2016, 12, "
+            "589-593 (column primary_source of k_trans_cis.csv). Ac-(4R)-Mop-OMe: Kotch, "
+            "F. W.; Guzei, I. A.; Raines, R. T. J. Am. Chem. Soc. 2008, 130, 2952-2953 "
+            "(94:6 D2O/CD3OD). (Thio)amides: Newberry, R. W.; VanVeller, B.; Guzei, I. A.; "
+            "Raines, R. T. J. Am. Chem. Soc. 2013, 135, 7843-7846 (D2O). 4-Substituted "
+            "prolines: Pandey, A. K.; Naduthambi, D.; Thomas, K. M.; Zondlo, N. J. J. Am. "
+            "Chem. Soc. 2013, 135, 4333-4363 (measured in Ac-TYXN-NH2). Rows measured in "
+            "dioxane are listed but not used.",
         ],
     ),
     (
@@ -85,12 +95,14 @@ FOLDERS = [
         [
             "protein_set.csv, structures.csv: the selected PDB entries (resolution, "
             "R_free, refinement program, sequence cluster, title, BMRB entry, status). "
-            "Structures: RCSB PDB (Berman, H. M. et al. Nucleic Acids Res. 2000, 28, 235, "
-            "doi:10.1093/nar/28.1.235), downloadable by PDB ID; non-redundancy by the RCSB "
-            "30 % sequence-identity clusters. Chemical shifts: BMRB (Hoch, J. C. et al. "
-            "Nucleic Acids Res. 2023, 51, D368, doi:10.1093/nar/gkac1050). Secondary "
-            "structure: DSSP 4 (Kabsch, W.; Sander, C. Biopolymers 1983, 22, 2577, "
-            "doi:10.1002/bip.360221211).",
+            "Structures: RCSB PDB (Berman, H. M. et al. Acta Crystallogr. D 2002, 58, "
+            "899-907), downloadable by PDB ID; non-redundancy by the RCSB 30 % "
+            "sequence-identity clusters. Crambin 1EJG (Fig. 8d): Jelsch, C. et al. Proc. "
+            "Natl. Acad. Sci. USA 2000, 97, 3171-3176. Chemical shifts: BMRB (Hoch, J. C. "
+            "et al. Nucleic Acids Res. 2023, 51, D368-D376). Secondary structure: DSSP 4 "
+            "(mkdssp 4.6.1; Kabsch, W.; Sander, C. Biopolymers 1983, 22, 2577-2637). "
+            "n→π* geometry (d ≤ 3.22 Å, 99° ≤ θ ≤ 119°): Bartlett, G. J.; Choudhary, A.; "
+            "Raines, R. T.; Woolfson, D. N. Nat. Chem. Biol. 2010, 6, 615-620.",
         ],
     ),
     (
@@ -106,8 +118,8 @@ FOLDERS = [
             "structures.csv: 14 crystal structures (RCSB PDB, primary citations listed by "
             "DOI), 15 (Xaa-Yaa-Gly) variants built on PDB 3B0S, and the Clp monomer. "
             "tm_shoulders_raines_2009.csv: T_m of the (Xaa-Yaa-Gly)10 peptides from "
-            "Shoulders, M. D.; Raines, R. T. Annu. Rev. Biochem. 2009, 78, 929, "
-            "doi:10.1146/annurev.biochem.77.032207.120833 (Table 2). variants.txt, "
+            "Shoulders, M. D.; Raines, R. T. Annu. Rev. Biochem. 2009, 78, 929-958 "
+            "(Table 2). variants.txt, "
             "clp_monomer.csv: variant codes and the Clp monomer SMILES (this work).",
         ],
     ),

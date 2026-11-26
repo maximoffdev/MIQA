@@ -32,7 +32,7 @@ TERMS = ["d", "v_xc", "v_cl", "group_v_xc", "group_v_cl", "group_e_inter"]
 
 def load(pattern):
     return pd.concat(
-        [pd.read_csv(f) for f in glob.glob(P + pattern)], ignore_index=True
+        [pd.read_csv(f) for f in sorted(glob.glob(P + pattern))], ignore_index=True
     )
 
 

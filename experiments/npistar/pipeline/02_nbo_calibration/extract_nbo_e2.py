@@ -34,7 +34,9 @@ ATOM_LINE = re.compile(
 
 
 def final_positions(text: str) -> np.ndarray:
-    block = text.rsplit("Standard orientation:", 1)[1].split("Rotational constants", maxsplit=1)[0]
+    block = text.rsplit("Standard orientation:", 1)[1].split(
+        "Rotational constants", maxsplit=1
+    )[0]
     return np.array(ATOM_LINE.findall(block), dtype=float)
 
 

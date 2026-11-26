@@ -40,7 +40,10 @@ SS = {
 }
 
 c = pd.concat(
-    [pd.read_csv(f, keep_default_na=False) for f in glob.glob(P + "contacts/*.csv")]
+    [
+        pd.read_csv(f, keep_default_na=False)
+        for f in sorted(glob.glob(P + "contacts/*.csv"))
+    ]
 )
 ann = pd.read_csv(P + "annotations.csv", keep_default_na=False)
 sel = pd.read_csv(DATA / "proteins/protein_set.csv", keep_default_na=False)

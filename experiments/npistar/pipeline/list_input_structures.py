@@ -173,7 +173,7 @@ GROUPS = {
 }
 rows = []
 for pdb_id, (group, guest) in GROUPS.items():
-    cif = next(iter(glob.glob(str(W / f"pdb_*/cif/{pdb_id}.cif.gz"))))
+    cif = sorted(glob.glob(str(W / f"pdb_*/cif/{pdb_id}.cif.gz")))[0]
     block = gemmi.cif.read(cif).sole_block()
     structure = gemmi.read_structure(cif)
     cite = {r[0]: r for r in block.find("_citation.", ["id", "pdbx_database_id_DOI"])}

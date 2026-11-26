@@ -79,19 +79,6 @@ FOLDERS = [
         ],
     ),
     (
-        "04_explicit_water",
-        "Model compounds in explicit water (Supplementary, on request)",
-        ["water/water_box_tip3p.pdb", "water/structures.csv"],
-        [
-            "water_box_tip3p.pdb: equilibrated TIP3P box shipped with OpenMM 8.6.1 "
-            "(Eastman, P. et al. J. Phys. Chem. B 2024, 128, 109, "
-            "doi:10.1021/acs.jpcb.3c06662); TIP3P: Jorgensen, W. L.; Chandrasekhar, J.; "
-            "Madura, J. D.; Impey, R. W.; Klein, M. L. J. Chem. Phys. 1983, 79, 926, "
-            "doi:10.1063/1.445869. structures.csv: the solvated states (solutes from "
-            "03_model_compounds).",
-        ],
-    ),
-    (
         "05_proteins",
         "Backbone contacts in 353 sub-Å protein structures (Fig. 8d-f, Suppl. Fig. S4)",
         ["proteins/protein_set.csv", "proteins/structures.csv"],

@@ -41,7 +41,7 @@ MIQA tables) live under `$NPISTAR_WORK` and are deposited on Zenodo (see below).
 | Suppl. Fig. S3 (within-series changes) | `figures/figure_si_series.py` | `results/01_validation/contacts_unconditioned.csv` | 01 |
 | Suppl. Fig. S4 (pyramidalization, ¹³C′ shifts) | `figures/figure_si_nulls.py` | `results/05_proteins/*` | 05 |
 | Suppl. Fig. S5 (collagen) | `figures/figure_si_collagen.py` | `results/06_collagen/variants_summary.csv` | 06 |
-| Explicit water (on request) | `pipeline/04_explicit_water/explicit_water.py` | `$NPISTAR_WORK/phase2_solv/miqa/` | 04 |
+| Explicit water (not in the paper) | `pipeline/04_explicit_water/explicit_water.py` | `$NPISTAR_WORK/phase2_solv/miqa/` | 04 |
 
 All outputs go to `figures/output/` (PDF/PNG, `source_data/` per panel, `tables/`,
 `structures/`).
@@ -68,7 +68,7 @@ source pipeline/env.sh
 | 01 validation | MIQA vs DFT-IQA on held-out carbonyl pairs; split-leakage check | Table 1, Suppl. Fig. S3 |
 | 02 NBO calibration | NBO E(2) (M06-2X/jun-cc-pVDZ, Gaussian 16) and MIQA on the 70 Bartlett fragments | Fig. 8b, Suppl. Fig. S2 |
 | 03 model compounds | RDKit conformers → UMA minima → MIQA (114 compounds) | Fig. 8c, Table 2, Suppl. Fig. S1 |
-| 04 explicit water | UMA MD of 402 states in TIP3P droplets → MIQA | SI (on request) |
+| 04 explicit water | UMA MD of 402 states in TIP3P droplets → MIQA | not in the paper; code and result table kept |
 | 05 proteins | PDB ≤ 1 Å → selection → preparation → whole-protein MIQA; DSSP; BMRB | Fig. 8d–f, Suppl. Fig. S4 |
 | 06 collagen | 14 crystal structures; 15 variants × 4 puckers relaxed with UMA → MIQA | Suppl. Fig. S5 |
 | 07 DFT validation | planned DFT-IQA batches D1–D9 (`pipeline/07_dft_validation/README.md`) | – |
@@ -107,7 +107,7 @@ The K values were transcribed by hand from the papers; check them against the so
 before publication. Literature PDFs and SI files are not redistributed (they live in
 `$NPISTAR_WORK/literature/`).
 
-## Intermediates under `$NPISTAR_WORK` (Zenodo deposit)
+## Intermediates under `$NPISTAR_WORK` (Zenodo deposit, `pipeline/package_zenodo.py`)
 
 | Path | Content | Size |
 |---|---|---|
@@ -117,7 +117,6 @@ before publication. Literature PDFs and SI files are not redistributed (they liv
 | `nbo_m062x/` | Gaussian 16 logs (NBO E(2) tables) and WFX files of the 70 Bartlett fragments | 0.5 GB |
 | `results/bartlett/` | MIQA contacts of the Bartlett fragments | 0.1 MB |
 | `phase2/`, `phase2b/` | starting conformers, UMA minima (`minima/`), MIQA (`miqa_units/`) | 16 MB |
-| `phase2_solv/` | droplet snapshots (`md/`), MIQA gas / solvated / stripped | 70 MB |
 | `phase3/` | prepared proteins, per-protein MIQA contacts, DSSP/B-factor annotations, `contacts_annotated.csv`, BMRB-matched shifts | 0.39 GB |
 | `phase4/` | prepared crystals, crystal contacts, relaxed variants and their contacts, Clp monomer minima | 31 MB |
 

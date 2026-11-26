@@ -21,7 +21,7 @@ from common.paths import DATA, RESULTS, work
 d = pd.concat(
     [
         pd.read_csv(f)
-        for f in glob.glob(f"{work()}/phase2/miqa_units/contacts_part*.csv")
+        for f in sorted(glob.glob(f"{work()}/phase2/miqa_units/contacts_part*.csv"))
     ]
 )
 kT = 0.593

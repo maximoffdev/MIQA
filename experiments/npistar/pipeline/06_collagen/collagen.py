@@ -234,7 +234,7 @@ for e in ("4HUA", "4HU9"):
 
 # ---- in-silico variants ----
 runs = pd.DataFrame(
-    [json.loads(Path(f).read_text()) for f in glob.glob(P + "variants/*.json")]
+    [json.loads(Path(f).read_text()) for f in sorted(glob.glob(P + "variants/*.json"))]
 )
 runs["E"] = runs.energy_ev * KCAL
 runs["dE_per_ring"] = (

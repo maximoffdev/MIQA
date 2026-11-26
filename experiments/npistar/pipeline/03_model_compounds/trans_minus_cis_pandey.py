@@ -22,7 +22,7 @@ KT = 0.0019872 * 298.15
 d = pd.concat(
     [
         pd.read_csv(f)
-        for f in glob.glob(f"{work()}/phase2b/miqa_units/contacts_part*.csv")
+        for f in sorted(glob.glob(f"{work()}/phase2b/miqa_units/contacts_part*.csv"))
     ]
 )
 d["e"] = d.energy_ev * 23.060548

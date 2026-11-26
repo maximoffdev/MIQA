@@ -11,6 +11,7 @@ overwrites the checkpoint MOs with NBOs, so the WFX has to be written first.
 Source: the Gaussian inputs of Bartlett et al. 2013, SI 2 and 3 (si_002: Asn NH i+2,
 si_003: i+6 and non-local fragments), unpacked to si_00*/<name>.com.txt.
 """
+
 from __future__ import annotations
 
 import argparse

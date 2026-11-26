@@ -168,7 +168,9 @@ def sanitize(name):
 
 def trans_minus_cis(pattern):
     """Boltzmann (298 K, UMA energies) trans - cis of every term, per molecule."""
-    d = pd.concat([pd.read_csv(f) for f in glob.glob(N + pattern)], ignore_index=True)
+    d = pd.concat(
+        [pd.read_csv(f) for f in sorted(glob.glob(N + pattern))], ignore_index=True
+    )
     if d.empty:
         raise FileNotFoundError(N + pattern)
     for u in UNITS:

@@ -6,7 +6,8 @@ annotations.csv (DSSP, B-factors of the deposited model), data/proteins/protein_
 Outputs: $NPISTAR_WORK/phase3/contacts_annotated.csv (all columns), results/05_proteins/
 residue_contacts.csv.gz (the columns the figures use), results/05_proteins/
 pyramidalization_partials.csv.
-Contact window as in Newberry 2014: d <= 3.22 A and 99 <= theta <= 119 deg.
+Contact window as in Bartlett et al. 2010 (Nat. Chem. Biol. 6, 615): d <= 3.22 A (sum of
+the van der Waals radii of O and C) and 99 <= theta <= 119 deg.
 E(2) estimate from the NBO calibration: least-squares line of the NBO E(2) (M06-2X/
 jun-cc-pVDZ) on -V_xc of the Bartlett 2013 fragments
 (results/02_nbo_calibration/nbo_vs_miqa_conditioned.csv).

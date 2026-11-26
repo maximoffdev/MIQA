@@ -71,8 +71,7 @@ FOLDERS = [
             "structures.csv: every compound with its K_trans/cis and source.",
             "K_trans/cis: Kubyshkin, V.; Durkin, P.; Budisa, N. New J. Chem. 2016, 40, "
             "5209, doi:10.1039/C5NJ03611A (Table 2, acids, carboxylates, methyl esters). "
-            "Kotch, F. W.; Guzei, I. A.; Raines, R. T. J. Am. Chem. Soc. 2008, 130, 2952, "
-            "doi:10.1021/ja800225k. Newberry, R. W.; VanVeller, B.; Guzei, I. A.; Raines, "
+            "Newberry, R. W.; VanVeller, B.; Guzei, I. A.; Raines, "
             "R. T. J. Am. Chem. Soc. 2013, 135, 7843, doi:10.1021/ja4033583 ((thio)amides). "
             "Pandey, A. K.; Naduthambi, D.; Thomas, K. M.; Zondlo, N. J. J. Am. Chem. Soc. "
             "2013, 135, 4333, doi:10.1021/ja3109664 (4-substituted prolines, measured in "

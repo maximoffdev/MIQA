@@ -37,24 +37,29 @@ def n_minima(path: Path) -> int:
 
 
 # ---- 02 NBO calibration: Bartlett fragments ----
-nbo = pd.read_csv(DATA / "nbo/bartlett2013_nbo.csv")
-used = set(pd.read_csv(RESULTS / "02_nbo_calibration/nbo_vs_miqa_conditioned.csv").key)
+geometry = pd.read_csv(DATA / "nbo/bartlett2013_geometry.csv")
+e2 = pd.read_csv(DATA / "nbo/nbo_e2_m062x.csv").set_index("file")
+used = set(pd.read_csv(RESULTS / "02_nbo_calibration/nbo_vs_miqa_conditioned.csv").file)
 rows = []
 for f in sorted((DATA / "nbo/bartlett2013_fragments").glob("*.xyz")):
     parts = f.stem.split("_")
     pdb_chain, asn, partner = parts[0], int(parts[1]), parts[2]
-    match = nbo[(nbo.pdb_id.str.upper() == pdb_chain[:4].upper()) & (nbo.asn_id == asn)]
-    key = match.key.iloc[0] if len(match) == 1 else ""
+    match = geometry[
+        (geometry.pdb_id.str.upper() == pdb_chain[:4].upper())
+        & (geometry.asn_id == asn)
+    ]
+    if len(match) != 1:
+        raise ValueError(f"{f.name}: {len(match)} rows in bartlett2013_geometry.csv")
     rows.append(
         {
             "file": f.name,
             "pdb_id": pdb_chain[:4].upper(),
-            "chain": key[4:5] if key else "",
+            "chain": match.chain.iloc[0],
             "asn_residue": asn,
             "partner_residue": partner,
-            "set": match.set.iloc[0] if key else "",
-            "nbo_e2_kcal_mol": match.e_npi.iloc[0] if key else "",
-            "used_in_fig8b": key in used,
+            "set": match.set.iloc[0],
+            "nbo_e2_m062x_kcal_mol": e2.e_npi.get(f.stem, ""),
+            "used_in_fig8b": f.stem in used,
             "source": BARTLETT,
         }
     )

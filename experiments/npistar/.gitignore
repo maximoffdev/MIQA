@@ -1,1 +1,3 @@
 __pycache__/
+# processed results are part of the study (the repository .gitignore excludes "results")
+!/results/

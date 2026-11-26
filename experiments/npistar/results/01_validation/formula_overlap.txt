@@ -1,0 +1,3 @@
+524 test molecules and 57 peptide conformers, 128 formulas, 6-41 atoms
+train: 117242 files with a matching atom count; sharing a formula with a validation molecule: 0 []; S66 dimers of the validation scans: 0; 5smallPeptides: 0
+val: 850 files with a matching atom count; sharing a formula with a validation molecule: 0 []; S66 dimers of the validation scans: 0; 5smallPeptides: 0

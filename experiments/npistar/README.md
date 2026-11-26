@@ -66,7 +66,7 @@ source pipeline/env.sh
 | Section | Compute | Analysis output |
 |---|---|---|
 | 01 validation | MIQA vs DFT-IQA on held-out carbonyl pairs; split-leakage check | Table 1, Suppl. Fig. S3 |
-| 02 NBO calibration | MIQA on the 72 Bartlett fragments | Fig. 8b, Suppl. Fig. S2 |
+| 02 NBO calibration | NBO E(2) (M06-2X/jun-cc-pVDZ, Gaussian 16) and MIQA on the 70 Bartlett fragments | Fig. 8b, Suppl. Fig. S2 |
 | 03 model compounds | RDKit conformers → UMA minima → MIQA (114 compounds) | Fig. 8c, Table 2, Suppl. Fig. S1 |
 | 04 explicit water | UMA MD of 402 states in TIP3P droplets → MIQA | SI (on request) |
 | 05 proteins | PDB ≤ 1 Å → selection → preparation → whole-protein MIQA; DSSP; BMRB | Fig. 8d–f, Suppl. Fig. S4 |
@@ -83,7 +83,9 @@ it is compared with.
 |---|---|---|
 | `data/validation/structures.csv` | 524 held-out test molecules, 57 peptide conformers (file, dataset, formula) | MIQA training data: sum-formula test split; 5smallPeptides (in no split of the paper models) |
 | `data/nbo/bartlett2013_fragments/*.xyz` | 73 Asn n→π\* fragments (Cartesian coordinates converted from the Z-matrices of the SI Gaussian inputs) | Bartlett, G. J.; Newberry, R. W.; VanVeller, B.; Raines, R. T.; Woolfson, D. N. *J. Am. Chem. Soc.* **2013**, 135, 18682–18688, doi:10.1021/ja4106122 (SI 2, 3) |
-| `data/nbo/bartlett2013_nbo.csv` | NBO E(2) (n→π\*, n→σ\*) and O···C distances, B3LYP/6-311++G(2d,p), NBO 3.1 | same, SI 4 (.xls), via `pipeline/02_nbo_calibration/extract_bartlett_nbo.py` |
+| `data/nbo/bartlett2013_geometry.csv` | fragment list: PDB entry, chain, Asn residue, local/non-local set, O···C distance | same, SI 4 (.xls), via `pipeline/02_nbo_calibration/extract_bartlett_geometry.py` |
+| `data/nbo/m062x_inputs/*.gjf` | Gaussian 16 inputs of 70 fragments: M06-2X/jun-cc-pVDZ SCF with WFX output, then NBO 3.1 with the published keylist | own, from the SI Gaussian inputs via `pipeline/02_nbo_calibration/prepare_nbo_inputs.py` |
+| `data/nbo/nbo_e2_m062x.csv` | NBO E(2) n→π\* (Asn O lone pairs → π\*(C′=O), summed) at M06-2X/jun-cc-pVDZ, with the donor O and acceptor C indices | own, via `pipeline/02_nbo_calibration/extract_nbo_e2.py` |
 | `data/model_compounds/molecules.csv` | 52 compounds: SMILES template, stereo, charge, series | own selection |
 | `data/model_compounds/k_trans_cis.csv` | K_trans/cis of acids, carboxylates, methyl esters (water, 298 K), with source per row | Kubyshkin, V.; Durkin, P.; Budisa, N. *New J. Chem.* **2016**, 40, 5209, doi:10.1039/C5NJ03611A (Table 2; ester values cited there from earlier work); Kotch, F. W.; Guzei, I. A.; Raines, R. T. *J. Am. Chem. Soc.* **2008**, 130, 2952, doi:10.1021/ja800225k; DeRider, M. L. et al. *J. Am. Chem. Soc.* **2002**, 124, 2497, doi:10.1021/ja0166904 (dioxane values, not used) |
 | (in `trans_minus_cis_esters_amides.py`) | K_trans/cis of Newberry compounds 1–6 (D₂O) | Newberry, R. W.; VanVeller, B.; Guzei, I. A.; Raines, R. T. *J. Am. Chem. Soc.* **2013**, 135, 7843, doi:10.1021/ja4033583 |
@@ -95,7 +97,7 @@ it is compared with.
 | `data/collagen/variants.txt`, `clp_monomer.csv` | variant codes (Xaa, Yaa), Clp monomer SMILES | own |
 
 Other tools: RDKit (ETKDGv3, MMFF94); UMA-s-1p1 (Wood, B. M. et al., arXiv:2506.23971);
-PDBFixer/OpenMM (Amber14); gemmi; DSSP 4 (Kabsch, W.; Sander, C. *Biopolymers* **1983**,
+PDBFixer/OpenMM (Amber14); gemmi; Gaussian 16 (NBO 3.1); DSSP 4 (Kabsch, W.; Sander, C. *Biopolymers* **1983**,
 22, 2577).
 
 The K values were transcribed by hand from the papers; check them against the sources
@@ -109,6 +111,7 @@ before publication. Literature PDFs and SI files are not redistributed (they liv
 | `pdb_subA/` | mmCIF of all X-ray entries ≤ 1 Å, metadata, RCSB clusters (re-downloadable) | 0.6 GB |
 | `bmrb/` | BMRB matches and shift lists (re-downloadable) | 0.15 GB |
 | `results/contact_validation/` | MIQA vs DFT-IQA per pair, both charge models (shards) | 3 MB |
+| `nbo_m062x/` | Gaussian 16 logs (NBO E(2) tables) and WFX files of the 70 Bartlett fragments | 0.5 GB |
 | `results/bartlett/` | MIQA contacts of the Bartlett fragments | 0.1 MB |
 | `phase2/`, `phase2b/` | starting conformers, UMA minima (`minima/`), MIQA (`miqa_units/`) | 16 MB |
 | `phase2_solv/` | droplet snapshots (`md/`), MIQA gas / solvated / stripped | 70 MB |
@@ -120,8 +123,10 @@ correspond to sections 03, 03 (Pandey), 04, 05 and 06.
 
 ## Notes
 
-- Fig. 8b uses the 72 Bartlett fragments that have a MIQA contact matching the published
-  O···C distance; `1w6s_356_386` is excluded (element outside the model's set, doublet).
+- Fig. 8b uses 70 of the 73 Bartlett fragments. Three SI inputs are broken and were not
+  run: `1w6s_356_386` (duplicated methyl C, doublet), `3fzeA_708_617` (CH2 radical cap,
+  doublet), `3kma_75_102` (`Pop=NBORead` without a keylist). The NBO E(2) are our
+  M06-2X/jun-cc-pVDZ values, not the published B3LYP/6-311++G(2d,p) ones.
 - Protein preparation failed for 3EA6, 1V0L and 1MN8 (`$NPISTAR_WORK/phase3/prepare_failed.txt`).
 - The bootstrap uses one random generator per test, seeded by the test's identity, so the
   intervals do not depend on which other tests are run.

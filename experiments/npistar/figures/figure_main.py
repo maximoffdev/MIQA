@@ -3,8 +3,8 @@
 Panels a and d are structures (figures/structures/, from export_structures.py), drawn
 separately; here they are labelled placeholders. Inputs are analysis outputs, nothing is
 recomputed except the bootstrap CI of panel f:
-- b: results/bartlett/nbo_vs_miqa_conditioned.csv (NBO E(2) of Bartlett et al. 2013 vs
-  MIQA on the same 70 fragments)
+- b: results/02_nbo_calibration/nbo_vs_miqa_conditioned.csv (NBO E(2), M06-2X/
+  jun-cc-pVDZ, of the Bartlett et al. 2013 fragments vs MIQA on the same 70 fragments)
 - c, Table 2: results/dependent_correlations.csv (dependent_correlations.py)
 - e, f: phase3/contacts_annotated.csv (phase3_proteins.py)
 

@@ -1,10 +1,11 @@
-"""Extract the NBO n->pi* energies and O...C distances of the Bartlett et al. 2013
-fragments from their SI spreadsheet into data/nbo/bartlett2013_nbo.csv
-(run once in the prep environment, python -I; needs the SI .xls under $NPISTAR_WORK/literature).
+"""Fragment list of Bartlett et al. 2013 (PDB entry and chain, Asn residue, local or
+non-local set, Asn O...C distance) from their SI spreadsheet into
+data/nbo/bartlett2013_geometry.csv (run once in the prep environment, python -I; needs
+the SI .xls under $NPISTAR_WORK/literature). Their B3LYP NBO energies are not used; the
+E(2) at the MIQA level of theory comes from extract_nbo_e2.py.
 
 Bartlett, G. J.; Newberry, R. W.; VanVeller, B.; Raines, R. T.; Woolfson, D. N.
 J. Am. Chem. Soc. 2013, 135, 18682-18688, doi:10.1021/ja4106122 (SI 4: .xls).
-E(2) at B3LYP/6-311++G(2d,p), NBO 3.1; summed over both Asn side-chain O lone pairs.
 """
 
 from __future__ import annotations
@@ -43,12 +44,10 @@ for nbo_sheet, geo_sheet, kind in (
                 "asn_id": asn,
                 "set": kind,
                 "o_c_distance": float(match.o_c_distance.iloc[0]),
-                "e_npi": float(r["E(n->pi*) total"]),
-                "e_nsigma": float(r["E(n->sigma*) total"]),
             }
         )
 out = pd.DataFrame(rows)
-out.to_csv(DATA / "nbo/bartlett2013_nbo.csv", index=False)
+out.to_csv(DATA / "nbo/bartlett2013_geometry.csv", index=False)
 print(
     f"{len(out)} fragments ({(out.set == 'local').sum()} local, {(out.set == 'nonlocal').sum()} non-local)"
 )

@@ -30,9 +30,26 @@ res = geometry_residuals(b)
 fig, axes = plt.subplots(
     1, 2, figsize=(120 * MM, 56 * MM), gridspec_kw={"wspace": 0.45}
 )
-for ax, letter, term, values, rho, color in (
-    (axes[0], "a", "V$^X_{ee}$", res.v_xc, res.rho_v_xc, pps.series_color(0)),
-    (axes[1], "b", "V$_{cl}$", res.v_cl, res.rho_v_cl, pps.series_color(1)),
+# stats boxes in the empty corners
+for ax, letter, term, values, rho, color, box in (
+    (
+        axes[0],
+        "a",
+        "V$^X_{ee}$",
+        res.v_xc,
+        res.rho_v_xc,
+        pps.series_color(0),
+        "lower right",
+    ),
+    (
+        axes[1],
+        "b",
+        "V$_{cl}$",
+        res.v_cl,
+        res.rho_v_cl,
+        pps.series_color(1),
+        "upper right",
+    ),
 ):
     pps.style_axes(ax)
     ax.axhline(0, color=pps.GRID, lw=0.7, zorder=0)
@@ -48,7 +65,9 @@ for ax, letter, term, values, rho, color in (
     )
     ax.set_xlabel(f"residual of −{term} [kcal/mol]")
     ax.set_ylabel("residual of E$^{(2)}$ [kcal/mol]")
-    pps.stats_box(ax, [f"partial ρ {rho:+.2f}".replace("-", "−"), f"n = {len(values)}"])
+    pps.stats_box(
+        ax, [f"partial ρ {rho:+.2f}".replace("-", "−"), f"n = {len(values)}"], loc=box
+    )
     pps.panel_title(ax, f"{letter}  {term} at fixed geometry")
 for suffix in ("pdf", "png"):
     fig.savefig(FIG + f"fig_si_partial.{suffix}", **pps.SAVEFIG)

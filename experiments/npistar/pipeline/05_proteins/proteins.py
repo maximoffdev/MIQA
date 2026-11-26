@@ -7,8 +7,9 @@ Outputs: $NPISTAR_WORK/phase3/contacts_annotated.csv (all columns), results/05_p
 residue_contacts.csv.gz (the columns the figures use), results/05_proteins/
 pyramidalization_partials.csv.
 Contact window as in Newberry 2014: d <= 3.22 A and 99 <= theta <= 119 deg.
-E(2) estimate from the Bartlett calibration: least-squares line of NBO E(2) on -V_xc of
-the fragments (results/02_nbo_calibration/nbo_vs_miqa_conditioned.csv).
+E(2) estimate from the NBO calibration: least-squares line of the NBO E(2) (M06-2X/
+jun-cc-pVDZ) on -V_xc of the Bartlett 2013 fragments
+(results/02_nbo_calibration/nbo_vs_miqa_conditioned.csv).
 """
 
 from __future__ import annotations
@@ -52,10 +53,10 @@ d["ss"] = d.dssp.map(SS)
 d["shelxl"] = d.refinement.str.contains("SHELX")
 d["cis"] = d.omega.abs() < 90
 d["window"] = (d.d <= 3.22) & d.theta.between(99, 119) & ~d.cis
-_bartlett = pd.read_csv(RESULTS / "02_nbo_calibration/nbo_vs_miqa_conditioned.csv")
-E2_SLOPE, E2_INTERCEPT = np.polyfit(-_bartlett.vxc, _bartlett.E_npi, 1)
+_nbo = pd.read_csv(RESULTS / "02_nbo_calibration/nbo_vs_miqa_conditioned.csv")
+E2_SLOPE, E2_INTERCEPT = np.polyfit(-_nbo.vxc, _nbo.E_npi, 1)
 print(
-    f"NBO calibration: E(2) = {E2_SLOPE:.2f} (-V_xc) {E2_INTERCEPT:+.2f} kcal/mol (n = {len(_bartlett)})"
+    f"NBO calibration: E(2) = {E2_SLOPE:.2f} (-V_xc) {E2_INTERCEPT:+.2f} kcal/mol (n = {len(_nbo)})"
 )
 d["e2"] = E2_SLOPE * (-d.v_xc) + E2_INTERCEPT
 for col in ("b_c", "b_o", "b_n"):
@@ -106,8 +107,13 @@ print(
     f"\n2. Per 100 residues (median over proteins): contacts in window"
     f" {(100 * tot.win / tot.n).median():.1f}; excess V_xc of in-window contacts over the"
     f" cis baseline ({baseline:+.2f}) {(100 * tot.excess / tot.n).median():+.0f} kcal/mol;"
-    f" Bartlett-calibrated E(2) {(100 * tot.e2 / tot.n).median():.0f} kcal/mol"
-    f" (in-window V_xc lies within the Bartlett calibration range, -4.2 to -1.1)"
+    f" NBO-calibrated E(2) {(100 * tot.e2 / tot.n).median():.0f} kcal/mol"
+    f" (calibration range of V_xc {_nbo.vxc.min():+.1f} to {_nbo.vxc.max():+.1f})"
+)
+alpha_v_xc = d[d.ss == "alpha"].v_xc.median()
+print(
+    f"   calibrated E(2) at the median V_xc of alpha-helical residues ({alpha_v_xc:+.2f}):"
+    f" {E2_SLOPE * -alpha_v_xc + E2_INTERCEPT:.2f} kcal/mol"
 )
 print(
     f"   V_xc of in-window contacts: median {d[d.window].v_xc.median():+.2f}, IQR {d[d.window].v_xc.quantile(0.25):+.2f} to {d[d.window].v_xc.quantile(0.75):+.2f}"

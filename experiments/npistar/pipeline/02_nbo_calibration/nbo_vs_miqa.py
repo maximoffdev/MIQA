@@ -1,11 +1,11 @@
-"""Join the Bartlett 2013 NBO energies with the MIQA terms of the same fragments
+"""Join the NBO n->pi* energies of the Bartlett 2013 fragments (M06-2X/jun-cc-pVDZ,
+data/nbo/nbo_e2_m062x.csv) with the MIQA terms of the same O...C contact
 (run in the prep environment, python -I).
 
-Inputs: data/nbo/bartlett2013_nbo.csv and the MIQA contacts of the fragments
-($NPISTAR_WORK/results/bartlett/contacts_<charge model>.csv, npistar_predict_contacts).
-Each NBO row is matched to the fragment file <pdb>[chain]_<asn>_<partner> and to the
-contact whose O...C distance equals the spreadsheet value (within 0.01 A). Fragments
-without a match are listed. Writes results/02_nbo_calibration/nbo_vs_miqa_<model>.csv.
+MIQA contacts: $NPISTAR_WORK/results/bartlett/contacts_<charge model>.csv
+(npistar_predict_contacts on data/nbo/bartlett2013_fragments/*.xyz), matched by
+fragment file and donor O / acceptor C index; raises if a fragment has no contact.
+Writes results/02_nbo_calibration/nbo_vs_miqa_<model>.csv.
 """
 
 from __future__ import annotations
@@ -19,37 +19,43 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from common.paths import DATA, RESULTS, work
 
 MATCH_A = 0.01
-nbo = pd.read_csv(DATA / "nbo/bartlett2013_nbo.csv")
+nbo = pd.read_csv(DATA / "nbo/nbo_e2_m062x.csv")
 for model in ("conditioned", "unconditioned"):
-    c = pd.read_csv(work() / f"results/bartlett/contacts_{model}.csv")
-    c["pdb4"] = c.structure.str[:4].str.upper()
-    c["asn_id"] = c.structure.str.split("_").str[1].astype(int)
-    rows, missing = [], []
-    for _, r in nbo.iterrows():
-        cand = c[(c.pdb4 == r.pdb_id.upper()) & (c.asn_id == r.asn_id)]
-        if cand.empty:
-            missing.append(f"{r.key}: no MIQA fragment")
-            continue
-        best = cand.iloc[(cand.d - r.o_c_distance).abs().argmin()]
-        if abs(best.d - r.o_c_distance) > MATCH_A:
-            missing.append(
-                f"{r.key}: closest contact {best.d:.3f} A vs {r.o_c_distance:.3f} A"
-            )
-            continue
-        rows.append(
-            {
-                "key": r.key,
-                "set": r.set,
-                "d_sheet": r.o_c_distance,
-                "d_ours": best.d,
-                "theta": best.theta,
-                "E_npi": r.e_npi,
-                "E_nsig": r.e_nsigma,
-                "vxc": best.v_xc,
-                "vcl": best.v_cl,
-                "einter": best.e_inter,
-            }
-        )
-    out = pd.DataFrame(rows)
+    contacts = pd.read_csv(work() / f"results/bartlett/contacts_{model}.csv")
+    m = nbo.merge(
+        contacts,
+        left_on=["file", "donor_o", "acceptor_c"],
+        right_on=["structure", "donor_o", "acceptor_c"],
+        how="left",
+        validate="one_to_one",
+    )
+    if m.d.isna().any():
+        raise ValueError(f"{model}: no MIQA contact for {list(m.file[m.d.isna()])}")
+    off = (m.d - m.o_c_distance).abs() > MATCH_A
+    if off.any():
+        raise ValueError(f"{model}: O...C distance differs for {list(m.file[off])}")
+    out = m.rename(
+        columns={
+            "o_c_distance": "d_nbo",
+            "d": "d_ours",
+            "e_npi": "E_npi",
+            "v_xc": "vxc",
+            "v_cl": "vcl",
+            "e_inter": "einter",
+        }
+    )[
+        [
+            "key",
+            "file",
+            "set",
+            "d_nbo",
+            "d_ours",
+            "theta",
+            "E_npi",
+            "vxc",
+            "vcl",
+            "einter",
+        ]
+    ]
     out.to_csv(RESULTS / f"02_nbo_calibration/nbo_vs_miqa_{model}.csv", index=False)
-    print(f"{model}: {len(out)} of {len(nbo)} fragments matched; unmatched: {missing}")
+    print(f"{model}: {len(out)} fragments")

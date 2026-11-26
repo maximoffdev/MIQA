@@ -16,7 +16,7 @@ geometry, with the same charge model as the MIQA run being checked.
 | D3 | Pandey models | lowest trans and cis minimum of ~20 models (4R and 4S, both puckers), ≈ 40 | SP + wfx | IQA | Fig. 8c, in particular the 4S subset | to do |
 | D4 | Solvent effect on geometries | the D2/D3 minima | SMD(water) reoptimization + SP | MIQA on the SMD geometries | do gas-phase geometries bias trans − cis? | to do |
 | D5 | Explicit-water snapshots | cut-outs of the UMA MD droplets (solute + waters within 3.5 Å of the C=X groups), ~30 | SP + wfx | IQA incl. water–carbonyl V^X_ee | 04_explicit_water | to do |
-| D6 | Bartlett 2013 fragments | the 72 fragments of data/nbo/ | SP + wfx + NBO | IQA | Fig. 8b at one level of theory (published NBO is B3LYP/6-311++G(2d,p)) | to do |
+| D6 | Bartlett 2013 fragments | the 70 fragments of data/nbo/m062x_inputs | SP + wfx + NBO | IQA | Fig. 8b against DFT-IQA | SP, wfx and NBO done (NBO E(2) in Fig. 8b, logs and wfx in `$NPISTAR_WORK/nbo_m062x`); IQA to do |
 | D7 | Protein cut-outs | ~100 capped di/tripeptide cut-outs spanning the V^X_ee range and all secondary-structure classes, with H-bonding partners of O(i) | SP + wfx | IQA | Fig. 8e,f in the protein context | to do |
 | D8 | Torsion and pucker scans | Ac-Pro-OMe: ω scan (0–180°, 15° steps) and exo ↔ endo path (~10 points), constrained optimizations | opt + wfx per point | IQA, REG | REG over trans ↔ cis and exo ↔ endo | to do |
 | D9 | Collagen cut-outs | ~20 capped Xaa-Yaa-Gly cut-outs with interstrand partners from the POG/PPG crystals and the Flp/flp/Clp/clp variants | SP + wfx | IQA | Supplementary Fig. S5; MIQA on Cl (rare in training) | to do |

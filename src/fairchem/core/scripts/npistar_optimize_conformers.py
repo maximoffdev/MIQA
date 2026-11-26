@@ -21,8 +21,8 @@ from ase.optimize import LBFGS
 
 from fairchem.core import FAIRChemCalculator, pretrained_mlip
 from fairchem.core.calculate.carbonyl_contacts import covalent_bonds, ring_pucker
+from fairchem.core.calculate.iqa_pipeline import KCAL_PER_EV
 
-KCAL_PER_EV = 23.060548
 DUPLICATE_KCAL = 0.02
 BACKBONE_KEYS = ("methyl", "acyl_c", "acyl_x", "n", "ca", "cterm_c", "cterm_x")
 

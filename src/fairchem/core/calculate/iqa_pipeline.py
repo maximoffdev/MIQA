@@ -36,6 +36,9 @@ if TYPE_CHECKING:
     from fairchem.core.units.mlip_unit.predict import MLIPPredictUnit
 
 DEBYE_PER_AU = 2.5417464519485975
+KCAL_PER_EV = 23.060548
+# elements of the MIQA training data
+MIQA_ELEMENTS = frozenset({"H", "C", "N", "O", "F", "P", "S", "Cl"})
 SUBTERM_ATOM_FRACTIONS = {
     "kinetic": "iqa_kinetic_frac",
     "vne_aa": "iqa_vne_frac",
@@ -298,6 +301,11 @@ class MIQAPipeline:
         return torch.as_tensor(charges + shift, dtype=torch.float32), float(shift)
 
     def predict(self, atoms: Atoms, total_charge: int) -> MIQAPrediction:
+        unknown = set(atoms.get_chemical_symbols()) - MIQA_ELEMENTS
+        if unknown:
+            raise ValueError(
+                f"Elements outside the MIQA training data: {sorted(unknown)}"
+            )
         charges, shift = self.predict_charges(atoms, total_charge)
         data, out = self.subterm_model.predict(atoms, total_charge, charges)
         _, dipole_out = self.dipole_model.predict(atoms, total_charge, charges)

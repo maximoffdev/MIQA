@@ -30,6 +30,7 @@ from ase import Atoms
 
 from fairchem.core.calculate.carbonyl_contacts import angle_deg, dihedral_deg
 from fairchem.core.calculate.iqa_pipeline import (
+    KCAL_PER_EV,
     MIQAPipeline,
     MIQAPrediction,
     fragment_interaction,
@@ -43,7 +44,6 @@ from fairchem.core.calculate.protein_models import (
     residues,
 )
 
-KCAL_PER_EV = 23.060548
 PEPTIDE_BOND_MAX = 2.0
 HBOND_H_MAX = 2.6
 

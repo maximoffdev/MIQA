@@ -34,13 +34,13 @@ from ase.io import read
 
 from fairchem.core.calculate.carbonyl_contacts import angle_deg, covalent_bonds
 from fairchem.core.calculate.iqa_pipeline import (
+    KCAL_PER_EV,
     MIQAPipeline,
     MIQAPrediction,
     fragment_interaction,
 )
 from fairchem.core.calculate.paper_models import CHARGE_RUNS, paper_checkpoints
 
-KCAL_PER_EV = 23.060548
 UNITS = ("group", "amide", "plane")
 UNIT_COLUMNS = ("e_inter", "v_cl", "v_xc", "q_donor", "q_acceptor", "monopole")
 

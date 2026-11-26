@@ -21,10 +21,12 @@ from pathlib import Path
 from ase.io import read
 
 from fairchem.core.calculate.carbonyl_contacts import carbonyl_contacts
-from fairchem.core.calculate.iqa_pipeline import MIQACheckpoints, MIQAPipeline
+from fairchem.core.calculate.iqa_pipeline import (
+    KCAL_PER_EV,
+    MIQACheckpoints,
+    MIQAPipeline,
+)
 from fairchem.core.calculate.paper_models import CHARGE_RUNS, paper_checkpoints
-
-KCAL_PER_EV = 23.060548
 
 
 def main() -> None:

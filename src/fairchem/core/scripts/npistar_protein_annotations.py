@@ -1,8 +1,8 @@
 """Per-residue DSSP secondary structure and B-factors of the deposited structures.
 
-Runs in the structure-prep env (gemmi, mkdssp)::
+Runs in the structure-prep environment (gemmi, mkdssp; ``prep.yml``)::
 
-    /data/horse/ws/maho053h-iqa-training/conda_npistar/bin/python \\
+    python \\
         src/fairchem/core/scripts/npistar_protein_annotations.py \\
         --selected .../phase3/selected.csv --cif-dir .../pdb_subA/cif \\
         --out .../phase3/annotations.csv
@@ -70,7 +70,7 @@ def main() -> None:
     parser.add_argument(
         "--mkdssp",
         type=Path,
-        default=Path("/data/horse/ws/maho053h-iqa-training/conda_npistar/bin/mkdssp"),
+        default=Path("mkdssp"),
     )
     args = parser.parse_args()
 

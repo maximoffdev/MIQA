@@ -10,6 +10,6 @@ source "$NPISTAR_REPO/experiments/npistar/pipeline/common.sh"
 cms=(unconditioned conditioned); cm=${cms[$SLURM_ARRAY_TASK_ID]}
 mkdir -p "$W/results/bartlett"
 # 1w6s_356_386 contains an element outside the model's set and is a doublet
-maxi -m fairchem.core.scripts.npistar_predict_contacts \
+miqa -m fairchem.core.scripts.npistar_predict_contacts \
   --xyz-dir "$EXP/data/nbo/bartlett2013_fragments" --exclude 1w6s_356_386 \
   --charge-model $cm --device cpu --out "$W/results/bartlett/contacts_${cm}.csv"

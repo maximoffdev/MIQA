@@ -13,6 +13,6 @@ mapfile -t variants < "$EXP/data/collagen/variants.txt"
 t=$SLURM_ARRAY_TASK_ID
 variant=${variants[$((t / 4))]}
 puckers=(endo endo endo exo exo endo exo exo)
-maxi -m fairchem.core.scripts.npistar_collagen_variants --template "$P/prepared/3B0S.pdb" \
+miqa -m fairchem.core.scripts.npistar_collagen_variants --template "$P/prepared/3B0S.pdb" \
   --chains A B C --variant "$variant" --x-pucker ${puckers[$((2 * (t % 4)))]} \
   --y-pucker ${puckers[$((2 * (t % 4) + 1))]} --out-dir "$P/variants" --merge-mole

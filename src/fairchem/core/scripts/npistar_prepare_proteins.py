@@ -1,8 +1,8 @@
 """Protonated, MIQA-ready protein models from sub-Å mmCIF files.
 
-Runs in the structure-prep env (gemmi, PDBFixer, OpenMM; not ``conda_maxi``)::
+Runs in the structure-prep environment (gemmi, PDBFixer, OpenMM; ``prep.yml``)::
 
-    /data/horse/ws/maho053h-iqa-training/conda_npistar/bin/python \\
+    python \\
         src/fairchem/core/scripts/npistar_prepare_proteins.py \\
         --cif .../pdb_subA/cif/1EJG.cif.gz --out .../phase3/prepared
 
@@ -18,7 +18,7 @@ added at pH 7; hydrogens and added heavy atoms minimized with Amber14/TIP3P
 
 Substituted prolines (``SUBSTITUTED_PROLINES``: Hyp, hyp, 3-Hyp, Flp, flp) are
 prepared as Pro; their deposited ring substituent is stored in the JSON, and
-``npistar_restore_substituents.py`` (conda_maxi) puts it back in place of the ring H.
+``npistar_restore_substituents.py`` (MIQA environment) puts it back in place of the ring H.
 
 Output: ``<out>/<ID>.pdb`` (protonated model) and ``<out>/<ID>.json`` (total
 charge, segment list, stripped substituents). Raises if an element outside

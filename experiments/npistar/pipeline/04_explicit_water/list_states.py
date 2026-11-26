@@ -1,5 +1,5 @@
 """Write the (minima file, state) list for the per-state MD array job
-(run with conda_maxi python): one line per lowest (isomer, pucker) state of every
+(run in the miqa environment): one line per lowest (isomer, pucker) state of every
 model compound, as simulated by npistar_solvated_md.
 
 Usage: python list_states.py <minima dir> [<minima dir> ...] > states.txt

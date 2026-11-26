@@ -1,5 +1,5 @@
 """Supplementary figure: V_ee^X and V_cl vs NBO E(2) at fixed contact geometry
-(run with conda_npistar python -I).
+(run in the prep environment, python -I).
 
 Residuals of E(2), -V_ee^X and -V_cl after linear regression on d, d^2 and theta
 (partial_correlation.py), for the 70 Bartlett 2013 fragments of Fig. 8b. Writes

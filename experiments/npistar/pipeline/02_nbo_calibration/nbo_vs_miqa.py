@@ -1,5 +1,5 @@
 """Join the Bartlett 2013 NBO energies with the MIQA terms of the same fragments
-(run with conda_npistar python -I).
+(run in the prep environment, python -I).
 
 Inputs: data/nbo/bartlett2013_nbo.csv and the MIQA contacts of the fragments
 ($NPISTAR_WORK/results/bartlett/contacts_<charge model>.csv, npistar_predict_contacts).

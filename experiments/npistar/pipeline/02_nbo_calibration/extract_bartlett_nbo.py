@@ -1,6 +1,6 @@
 """Extract the NBO n->pi* energies and O...C distances of the Bartlett et al. 2013
 fragments from their SI spreadsheet into data/nbo/bartlett2013_nbo.csv
-(run once with conda_npistar python -I; needs the SI .xls under $NPISTAR_WORK/literature).
+(run once in the prep environment, python -I; needs the SI .xls under $NPISTAR_WORK/literature).
 
 Bartlett, G. J.; Newberry, R. W.; VanVeller, B.; Raines, R. T.; Woolfson, D. N.
 J. Am. Chem. Soc. 2013, 135, 18682-18688, doi:10.1021/ja4106122 (SI 4: .xls).

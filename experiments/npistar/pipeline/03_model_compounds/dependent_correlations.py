@@ -1,4 +1,4 @@
-"""Tests of 'V_xc tracks the reference better than V_cl' (run with conda_npistar python -I).
+"""Tests of 'V_xc tracks the reference better than V_cl' (run in the prep environment, python -I).
 
 Two correlations with the same reference y are dependent, so their difference is
 tested directly:

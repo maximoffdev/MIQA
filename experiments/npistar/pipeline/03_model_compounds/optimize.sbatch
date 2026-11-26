@@ -9,4 +9,4 @@
 source "$NPISTAR_REPO/experiments/npistar/pipeline/common.sh"
 : "${SET:?}"
 f=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$W/$SET/start_list.txt")
-maxi -m fairchem.core.scripts.npistar_optimize_conformers --start "$f" --out "$W/$SET/minima" --device cpu
+miqa -m fairchem.core.scripts.npistar_optimize_conformers --start "$f" --out "$W/$SET/minima" --device cpu

@@ -1,5 +1,5 @@
 """Supplementary figure: within-series changes of V_cl and V_ee^X, MIQA vs DFT-IQA
-(run with conda_npistar python -I).
+(run in the prep environment, python -I).
 
 Every point is one geometry of one series (validation_series.py), centred on the series
 mean; colour = source (peptide conformers, S66x8 dimer scans). Statistics as in Table 1.

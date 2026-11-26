@@ -9,4 +9,4 @@
 source "$NPISTAR_REPO/experiments/npistar/pipeline/common.sh"
 P=$W/phase4
 files=$(ls -S "$P"/prepared/*.pdb | awk -v s=$SLURM_ARRAY_TASK_ID -v n=4 '(NR-1)%n==s')
-maxi -m fairchem.core.scripts.npistar_protein_contacts --prepared $files --out-dir "$P/crystal_contacts"
+miqa -m fairchem.core.scripts.npistar_protein_contacts --prepared $files --out-dir "$P/crystal_contacts"

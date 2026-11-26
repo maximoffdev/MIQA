@@ -1,4 +1,4 @@
-"""Input-structure tables, one per experiment (run with conda_npistar python -I).
+"""Input-structure tables, one per experiment (run in the prep environment, python -I).
 
 Writes data/<experiment>/structures.csv with the name of every input structure, where
 it comes from (PDB ID, publication, or how it was built) and the measured quantity it is

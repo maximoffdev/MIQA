@@ -11,7 +11,7 @@ folder holds everything specific to the study.
 ```
 experiments/npistar/
 ├── README.md
-├── environment/          conda_maxi.yml (MIQA, UMA, ASE), conda_npistar.yml (RDKit, OpenMM, gemmi, DSSP, analysis)
+├── environment/          miqa.yml (MIQA, UMA, ASE, Open Babel), prep.yml (RDKit, OpenMM, gemmi, DSSP, analysis)
 ├── common/               paths.py, plot_style.py, partial_correlation.py, validation_series.py
 ├── data/                 inputs, one folder per experiment, each with structures.csv
 ├── pipeline/             one folder per experiment: run.sh, SLURM job files, analysis scripts
@@ -60,7 +60,8 @@ source pipeline/env.sh
    `run.sh` in the order 01, 02, 03, 04, 05, 06, then `pipeline/run_analysis.sh`.
    Each `run.sh` submits its jobs with `sbatch --wait`; logs go to `$NPISTAR_WORK/logs`.
    Section 01 also needs the MIQA training data (`$NPISTAR_IQA_DATA`). The paper
-   models are the four checkpoints of `src/fairchem/core/calculate/paper_models.py`.
+   models are the four runs of `src/fairchem/core/calculate/paper_models.py`;
+   `$MIQA_CHECKPOINT_DIR` is the folder that holds their run directories.
 
 | Section | Compute | Analysis output |
 |---|---|---|

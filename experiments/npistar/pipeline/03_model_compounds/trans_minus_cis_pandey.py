@@ -1,5 +1,5 @@
 """Pandey 2013 4-substituted prolines (Ac-Xaa-OMe models): Boltzmann-averaged trans - cis
-of the MIQA terms with K_trans/cis of Ac-TYXN-NH2 (run with conda_npistar python -I).
+of the MIQA terms with K_trans/cis of Ac-TYXN-NH2 (run in the prep environment, python -I).
 Input: $NPISTAR_WORK/phase2b/miqa_units, data/model_compounds/pandey_models.csv.
 Output: results/03_model_compounds/pandey_trans_minus_cis.csv.
 """

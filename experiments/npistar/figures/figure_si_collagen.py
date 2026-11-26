@@ -1,5 +1,5 @@
 """Supplementary figure: collagen stability follows ring preorganization, not the folded
-contact energy (run with conda_npistar python -I).
+contact energy (run in the prep environment, python -I).
 
 15 (Xaa-Yaa-Gly)9 variants relaxed with UMA on the 3B0S helix (phase4/variants_summary.csv
 from phase4_collagen.py). T_m: Shoulders & Raines 2009, Table 2 ((XaaYaaGly)10; ranges at

@@ -1,8 +1,8 @@
 """Starting conformers of N-acyl amino acid models with the acyl amide trans and cis.
 
-Runs in the structure-prep env (RDKit; not ``conda_maxi``)::
+Runs in the structure-prep environment (RDKit; ``experiments/npistar/environment/prep.yml``)::
 
-    /data/horse/ws/maho053h-iqa-training/conda_npistar/bin/python \\
+    python \\
         src/fairchem/core/scripts/npistar_build_conformers.py \\
         --molecules .../curated/phase2_molecules.csv --out .../phase2/start
 

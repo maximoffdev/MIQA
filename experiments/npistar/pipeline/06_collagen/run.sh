@@ -9,7 +9,7 @@ ids=$(awk -F, 'NR > 1 && $2 == "crystal" {print $1}' "$EXP/data/collagen/structu
 prep "$SCRIPTS/npistar_fetch_pdb.py" --ids $ids --out "$W/pdb_phase4"
 prep "$SCRIPTS/npistar_prepare_proteins.py" --cif $(for e in $ids; do echo "$W/pdb_phase4/cif/$e.cif.gz"; done) \
   --out "$P/prepared_pro"
-maxi -m fairchem.core.scripts.npistar_restore_substituents --prepared "$P"/prepared_pro/*.pdb --out-dir "$P/prepared"
+miqa -m fairchem.core.scripts.npistar_restore_substituents --prepared "$P"/prepared_pro/*.pdb --out-dir "$P/prepared"
 submit "$EXP/pipeline/06_collagen/crystal_contacts.sbatch"
 # 2. designed variants on the 3B0S helix, and their MIQA
 submit "$EXP/pipeline/06_collagen/variants.sbatch"

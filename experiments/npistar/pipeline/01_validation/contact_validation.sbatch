@@ -19,6 +19,6 @@ elif [ $t -lt 72 ]; then cm=unconditioned; set=test;     dir=$TEST; s=$((t-36));
 elif [ $t -lt 76 ]; then cm=conditioned;   set=peptides; dir=$PEP;  s=$((t-72)); n=4;  extra=
 else                     cm=unconditioned; set=peptides; dir=$PEP;  s=$((t-76)); n=4;  extra=
 fi
-maxi -m fairchem.core.scripts.npistar_contact_validation --pkl-dirs "$dir" --charge-model $cm $extra \
+miqa -m fairchem.core.scripts.npistar_contact_validation --pkl-dirs "$dir" --charge-model $cm $extra \
   --shard $s --num-shards $n --device cpu \
   --out "$OUT/${set}_${cm}_shard${s}.csv" --summary "$OUT/${set}_${cm}_shard${s}_summary.csv"

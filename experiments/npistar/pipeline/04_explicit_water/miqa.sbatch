@@ -19,5 +19,5 @@ case $MODE in
   stripped) files=$(ls "$S"/md/*.extxyz | awk -v s=$SLURM_ARRAY_TASK_ID 'NR%8==s'); flags="--strip-solvent $info" ;;
   *) echo "unknown MODE=$MODE" >&2; exit 1 ;;
 esac
-maxi -m fairchem.core.scripts.npistar_minima_contacts --minima $files \
+miqa -m fairchem.core.scripts.npistar_minima_contacts --minima $files \
   --charge-model unconditioned --device cpu $flags --out "$S/miqa/${MODE}_part${SLURM_ARRAY_TASK_ID}.csv"

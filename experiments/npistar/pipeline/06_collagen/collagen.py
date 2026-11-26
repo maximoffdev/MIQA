@@ -1,4 +1,4 @@
-"""Collagen triple helices and fluoroprolines (run with conda_npistar python -I).
+"""Collagen triple helices and fluoroprolines (run in the prep environment, python -I).
 
 Inputs (MIQA per residue from npistar_protein_contacts.py, row i = O(i-1)...C'(i)),
 all under $NPISTAR_WORK:

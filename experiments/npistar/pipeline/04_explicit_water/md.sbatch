@@ -8,6 +8,6 @@
 #SBATCH --output=logs/%x_%A_%a.out
 source "$NPISTAR_REPO/experiments/npistar/pipeline/common.sh"
 read -r minima state < <(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$W/phase2_solv/states.txt")
-maxi -m fairchem.core.scripts.npistar_solvated_md --minima "$minima" --states "$state" \
+miqa -m fairchem.core.scripts.npistar_solvated_md --minima "$minima" --states "$state" \
   --water-box "$EXP/data/water/water_box_tip3p.pdb" --out "$W/phase2_solv/md" --merge-mole \
   --shell 6.0 --relax-steps 100 --equil-steps 400 --prod-steps 600 --sample-every 100

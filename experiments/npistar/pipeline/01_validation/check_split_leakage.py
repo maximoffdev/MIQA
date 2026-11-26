@@ -1,5 +1,5 @@
 """Table 1 molecules vs the paper models' training data, and the input-structure table
-(run with conda_maxi python; reads IQA pkls in parallel).
+(run in the miqa environment; reads IQA pkls in parallel).
 
 Checks that every validation molecule (held-out test split and 5smallPeptides) has a
 sum formula absent from the training and validation splits (sumformulasplit/{train,val},

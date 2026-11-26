@@ -1,5 +1,5 @@
 #!/bin/bash
-# Protonate and prepare every protein of data/proteins/protein_set.csv (conda_npistar).
+# Protonate and prepare every protein of data/proteins/protein_set.csv (prep environment).
 #SBATCH --job-name=npistar_prepare
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=32G

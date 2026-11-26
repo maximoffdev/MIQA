@@ -1,5 +1,5 @@
 """Merge the contact-validation shards (unconditioned charge model) into one table in
-kcal/mol (run with conda_npistar python -I).
+kcal/mol (run in the prep environment, python -I).
 
 Input: $NPISTAR_WORK/results/contact_validation/{test,peptides}_unconditioned_shard*.csv
 (npistar_contact_validation, energies in eV). Output:

@@ -1,6 +1,5 @@
 """Kubyshkin/Kotch esters, Newberry 1-6, acids and carboxylates: Boltzmann-averaged
-trans - cis of the MIQA terms with the measured K_trans/cis (run with conda_npistar
-python -I). Input: $NPISTAR_WORK/phase2/miqa_units (npistar_minima_contacts),
+trans - cis of the MIQA terms with the measured K_trans/cis (run in the prep environment, python -I). Input: $NPISTAR_WORK/phase2/miqa_units (npistar_minima_contacts),
 data/model_compounds/{molecules,k_trans_cis}.csv. Output:
 results/03_model_compounds/trans_minus_cis_with_exp.csv.
 """

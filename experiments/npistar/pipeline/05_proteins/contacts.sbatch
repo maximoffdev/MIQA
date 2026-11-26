@@ -12,4 +12,4 @@ P=$W/phase3
 files=$(ls -S "$P"/prepared/*.pdb | awk -v s=$SLURM_ARRAY_TASK_ID -v n=12 '(NR-1)%n==s' \
   | while read -r f; do e=$(basename "$f" .pdb); [ -s "$P/contacts/$e.csv" ] || echo "$f"; done)
 [ -z "$files" ] && exit 0
-maxi -m fairchem.core.scripts.npistar_protein_contacts --prepared $files --out-dir "$P/contacts"
+miqa -m fairchem.core.scripts.npistar_protein_contacts --prepared $files --out-dir "$P/contacts"

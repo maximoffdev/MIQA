@@ -1,4 +1,4 @@
-"""Main n->pi* figure (data panels b, c, e, f) and Table 2 (run with conda_npistar python -I).
+"""Main n->pi* figure (data panels b, c, e, f) and Table 2 (run in the prep environment, python -I).
 
 Panels a and d are structures (figures/structures/, from export_structures.py), drawn
 separately; here they are labelled placeholders. Inputs are analysis outputs, nothing is

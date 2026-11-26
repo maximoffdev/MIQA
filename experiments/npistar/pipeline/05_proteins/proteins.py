@@ -1,5 +1,5 @@
 """Phase 3: backbone O(i-1)...C'(i) contacts in the non-redundant sub-Å proteins
-(run with conda_npistar python -I).
+(run in the prep environment, python -I).
 
 Inputs: $NPISTAR_WORK/phase3/contacts/*.csv (MIQA per residue), $NPISTAR_WORK/phase3/
 annotations.csv (DSSP, B-factors of the deposited model), data/proteins/protein_set.csv.

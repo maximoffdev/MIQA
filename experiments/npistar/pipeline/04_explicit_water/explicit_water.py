@@ -1,4 +1,4 @@
-"""Explicit-water check of the model-compound results (run with conda_npistar python -I).
+"""Explicit-water check of the model-compound results (run in the prep environment, python -I).
 
 Inputs: $NPISTAR_WORK/phase2_solv/miqa/{gas,solvated,stripped}_part*.csv
 (npistar_minima_contacts on the minima and the UMA MD droplets) and the trans - cis tables

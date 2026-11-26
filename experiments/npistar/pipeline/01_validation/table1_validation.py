@@ -1,4 +1,4 @@
-"""Table 1: MIQA vs DFT-IQA on carbonyl O...C' contacts (run with conda_npistar python -I).
+"""Table 1: MIQA vs DFT-IQA on carbonyl O...C' contacts (run in the prep environment, python -I).
 
 Input: results/01_validation/contacts_unconditioned.csv (npistar_contact_validation.py
 on the held-out test split and 5smallPeptides; energies in kcal/mol, MIQA with predicted

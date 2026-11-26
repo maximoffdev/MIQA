@@ -1,5 +1,5 @@
 """Supplementary figure: proposed experimental fingerprints do not discriminate
-(run with conda_npistar python -I).
+(run in the prep environment, python -I).
 
 a: pyramidalization of C'(i) towards O(i-1) vs -V_ee^X(O...C') for trans residues with
    d < 4 A (phase3/contacts_annotated.csv);

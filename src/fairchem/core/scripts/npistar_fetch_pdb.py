@@ -7,7 +7,7 @@ entry) and ``<out>/cif/<ID>.cif.gz``; files already present are skipped.
 Example
 -------
     python -m fairchem.core.scripts.npistar_fetch_pdb --max-resolution 1.0 \\
-        --out /data/horse/ws/maho053h-iqa-training/data/npistar/pdb_subA
+        --out $NPISTAR_WORK/pdb_subA
 """
 
 from __future__ import annotations

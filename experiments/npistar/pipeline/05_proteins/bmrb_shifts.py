@@ -1,5 +1,4 @@
-"""Phase 3: C'(i) chemical shifts (BMRB) vs the MIQA contact terms (run with
-conda_npistar python -I).
+"""Phase 3: C'(i) chemical shifts (BMRB) vs the MIQA contact terms (run in the prep environment, python -I).
 
 Mapping: for each selected entry and protein entity, the first BMRB hit (from
 bmrb/matches.jsonl: BLAST of the PDB entity sequence against BMRB, >= 98 % identity)

@@ -10,5 +10,5 @@ source "$NPISTAR_REPO/experiments/npistar/pipeline/common.sh"
 : "${SET:?}"
 files=$(ls "$W/$SET"/minima/*.extxyz | awk -v s=$SLURM_ARRAY_TASK_ID 'NR%4==s')
 mkdir -p "$W/$SET/miqa_units"
-maxi -m fairchem.core.scripts.npistar_minima_contacts --minima $files --charge-model conditioned \
+miqa -m fairchem.core.scripts.npistar_minima_contacts --minima $files --charge-model conditioned \
   --device cpu --out "$W/$SET/miqa_units/contacts_part${SLURM_ARRAY_TASK_ID}.csv"

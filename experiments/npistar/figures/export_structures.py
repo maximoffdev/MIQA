@@ -1,4 +1,4 @@
-"""Structures for the figure panels a, c (examples) and d (run with conda_maxi python).
+"""Structures for the figure panels a, c (examples) and d (run in the miqa environment).
 
 Reads the UMA minima and the prepared crambin model under $NPISTAR_WORK and writes to
 figures/output/structures/:

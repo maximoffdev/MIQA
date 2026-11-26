@@ -1,0 +1,9 @@
+# Lint the study scripts with the repository rules; figure and table text uses
+# typographic characters (−, ′, ×, ρ) on purpose.
+extend = "../../ruff.toml"
+include = ["**/*.py"]
+# verbatim copy of the paper's plot style
+extend-exclude = ["common/plot_style.py"]
+
+[lint]
+extend-ignore = ["RUF001", "RUF002", "RUF003"]

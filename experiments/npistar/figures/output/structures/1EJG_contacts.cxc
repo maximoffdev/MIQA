@@ -1,0 +1,26 @@
+open 1EJG_vxc.pdb
+hide atoms
+cartoon
+color byattribute bfactor palette 0,#D6DAE0:1.5,#7FC4C9:3,#00838F:4,#005F66 range 0,4
+distance /A:7@O /A:8@C
+distance /A:8@O /A:9@C
+distance /A:9@O /A:10@C
+distance /A:10@O /A:11@C
+distance /A:11@O /A:12@C
+distance /A:12@O /A:13@C
+distance /A:13@O /A:14@C
+distance /A:14@O /A:15@C
+distance /A:15@O /A:16@C
+distance /A:16@O /A:17@C
+distance /A:17@O /A:18@C
+distance /A:22@O /A:23@C
+distance /A:23@O /A:24@C
+distance /A:24@O /A:25@C
+distance /A:25@O /A:26@C
+distance /A:27@O /A:28@C
+distance /A:28@O /A:29@C
+distance /A:35@O /A:36@C
+distance /A:39@O /A:40@C
+distance style dashes 6 radius 0.06 decimalPlaces 2
+label delete
+show :1-46@N,CA,C,O

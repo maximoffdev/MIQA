@@ -1,0 +1,5 @@
+set,n,DFT V_ee^X median,V_ee^X MAE,V_ee^X RMSE,V_ee^X rho,V_cl MAE,E_inter MAE,DFT spread (SD),"DFT spread per series, median [IQR]",MAE,"MAE per series, median [IQR]",point-charge MAE,"point-charge MAE per series, median [IQR]"
+"non-bonded contacts, 2.7-3.3 A, >= 4 bonds apart or intermolecular",221,-1.2700949921862603,0.15561938909936082,0.23884411979832865,0.9817468766068622,0.9742863473442446,0.954386342741017,,,,,,
+"1,5 pairs (O=C-N-CA-C topology), 2.5-3.6 A",154,-0.46516890384531706,0.13722977977167053,0.1756635206112652,0.9107024334465831,0.4609262988316871,0.45384631294855104,,,,,,
+"Delta V_cl within series (42 series, 359 points)",359,,,,,,,16.90695718281508,"13.19 [2.51, 24.14]",0.24398829369354405,"0.21 [0.12, 0.34]",1.4770749539080608,"1.05 [0.38, 1.87]"
+"Delta V_ee^X within series (42 series, 359 points)",359,,,,,,,0.2974900923295285,"0.03 [0.01, 0.08]",0.033626956814493916,"0.02 [0.01, 0.03]",,

@@ -1,0 +1,63 @@
+name,residue,c_terminus,smiles_template,total_charge,cip,series
+pandey_4R-OBzNO2,4R-OBzNO2,OMe,CC(=O)N9C[CH:4](OC(=O)c1ccc([N+](=O)[O-])cc1)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 3 K=8.2 ddG=-0.66
+pandey_4R-OBzCF3,4R-OBzCF3,OMe,CC(=O)N9C[CH:4](OC(=O)c1ccc(C(F)(F)F)cc1)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 57 K=8.2 ddG=-0.66
+"pandey_4R-O(2,6-CH3)2Ph","4R-O(2,6-CH3)2Ph",OMe,CC(=O)N9C[CH:4](Oc1c(C)cccc1C)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 31 K=7.0 ddG=-0.56
+pandey_4R-Flp,4R-Flp,OMe,CC(=O)N9C[CH:4](F)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 27 K=7.0 ddG=-0.56
+pandey_4S-phthalimide,4S-phthalimide,OMe,CC(=O)N9C[CH:4](N1C(=O)c2ccccc2C1=O)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 48 K=5.8 ddG=-0.45
+"pandey_3,4-dehydro","3,4-dehydro",OMe,CC(=O)N1CC=C[CH:2]1C(=O)OC,0,2:S,pandey2013 TYXN cmpd 96 K=5.7 ddG=-0.44
+pandey_4R-succinyl ester,4R-succinyl ester,OMe,CC(=O)N9C[CH:4](OC(=O)CCC(=O)O)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 66 K=5.7 ddG=-0.44
+pandey_4R-Hyp,4R-Hyp,OMe,CC(=O)N9C[CH:4](O)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 1 K=5.6 ddG=-0.43
+pandey_4R-maleinyl ester,4R-maleinyl ester,OMe,CC(=O)N9C[CH:4](OC(=O)/C=C\C(=O)O)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 68 K=5.1 ddG=-0.38
+pandey_4R-OAc,4R-OAc,OMe,CC(=O)N9C[CH:4](OC(C)=O)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 58 K=5.1 ddG=-0.38
+pandey_4R-Alloc,4R-Alloc,OMe,CC(=O)N9C[CH:4](OC(=O)OCC=C)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 15 K=5.1 ddG=-0.38
+pandey_4R-OC6F5,4R-OC6F5,OMe,CC(=O)N9C[CH:4](Oc1c(F)c(F)c(F)c(F)c1F)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 33 K=4.9 ddG=-0.35
+pandey_4R-hydroxyphthalimide,4R-hydroxyphthalimide,OMe,CC(=O)N9C[CH:4](ON1C(=O)c2ccccc2C1=O)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 49 K=4.7 ddG=-0.33
+pandey_4R-O-pivaloyl,4R-O-pivaloyl,OMe,CC(=O)N9C[CH:4](OC(=O)C(C)(C)C)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 60 K=4.7 ddG=-0.33
+pandey_4R-OC(O)CH2N3,4R-OC(O)CH2N3,OMe,CC(=O)N9C[CH:4](OC(=O)CN=[N+]=[N-])C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 83 K=4.6 ddG=-0.32
+pandey_4R-acrylic ester,4R-acrylic ester,OMe,CC(=O)N9C[CH:4](OC(=O)C=C)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 81 K=4.5 ddG=-0.30
+pandey_4S-SH,4S-SH,OMe,CC(=O)N9C[CH:4](S)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 46 K=4.1 ddG=-0.25
+pandey_4R-OMs,4R-OMs,OMe,CC(=O)N9C[CH:4](OS(C)(=O)=O)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 5 K=4.1 ddG=-0.25
+pandey_4R-OC(CF3)3,4R-OC(CF3)3,OMe,CC(=O)N9C[CH:4](OC(C(F)(F)F)(C(F)(F)F)C(F)(F)F)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 55 K=4.0 ddG=-0.23
+pandey_4R-OPh,4R-OPh,OMe,CC(=O)N9C[CH:4](Oc1ccccc1)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 29 K=3.9 ddG=-0.22
+pandey_4-oxo,4-oxo,OMe,CC(=O)N9CC(=O)C[CH:2]9C(=O)OC,0,2:S,pandey2013 TYXN cmpd 91 K=3.8 ddG=-0.20
+pandey_4R-OPO3Et2,4R-OPO3Et2,OMe,CC(=O)N9C[CH:4](OP(=O)(OCC)OCC)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 100 K=3.8 ddG=-0.20
+pandey_4R-OMst,4R-OMst,OMe,CC(=O)N9C[CH:4](OS(=O)(=O)c1c(C)cc(C)cc1C)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 13 K=3.7 ddG=-0.19
+pandey_4R-azido,4R-azido,OMe,CC(=O)N9C[CH:4](N=[N+]=[N-])C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 18 K=3.6 ddG=-0.17
+pandey_4R-ONs,4R-ONs,OMe,CC(=O)N9C[CH:4](OS(=O)(=O)c1ccc([N+](=O)[O-])cc1)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 9 K=3.5 ddG=-0.15
+pandey_4R-OPhCN,4R-OPhCN,OMe,CC(=O)N9C[CH:4](Oc1ccc(C#N)cc1)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 35 K=3.4 ddG=-0.14
+pandey_4R-phthalimide,4R-phthalimide,OMe,CC(=O)N9C[CH:4](N1C(=O)c2ccccc2C1=O)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 47 K=3.3 ddG=-0.12
+pandey_4R-OTs,4R-OTs,OMe,CC(=O)N9C[CH:4](OS(=O)(=O)c1ccc(C)cc1)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 7 K=3.2 ddG=-0.10
+pandey_4R-glutaryl ester,4R-glutaryl ester,OMe,CC(=O)N9C[CH:4](OC(=O)CCCC(=O)O)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 70 K=3.2 ddG=-0.10
+pandey_4S-SO2Ph,4S-SO2Ph,OMe,CC(=O)N9C[CH:4](S(=O)(=O)c1ccccc1)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 95 K=3.2 ddG=-0.10
+pandey_4R-SH,4R-SH,OMe,CC(=O)N9C[CH:4](S)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 44 K=3.1 ddG=-0.08
+pandey_4S-SPhNO2,4S-SPhNO2,OMe,CC(=O)N9C[CH:4](Sc1ccc([N+](=O)[O-])cc1)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 40 K=3.1 ddG=-0.08
+pandey_4S-SAc,4S-SAc,OMe,CC(=O)N9C[CH:4](SC(C)=O)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 45 K=3.0 ddG=-0.06
+pandey_4S-SPh,4S-SPh,OMe,CC(=O)N9C[CH:4](Sc1ccccc1)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 17 K=2.9 ddG=-0.04
+pandey_4R-SPhNO2,4R-SPhNO2,OMe,CC(=O)N9C[CH:4](Sc1ccc([N+](=O)[O-])cc1)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 39 K=2.8 ddG=-0.02
+pandey_Pro,Pro,OMe,CC(=O)N1CC[CH2][CH:2]1C(=O)OC,0,2:S,pandey2013 TYXN K=2.7 ddG=0.00
+pandey_4R-SAc,4R-SAc,OMe,CC(=O)N9C[CH:4](SC(C)=O)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 43 K=2.7 ddG=0.00
+pandey_4R-SPh,4R-SPh,OMe,CC(=O)N9C[CH:4](Sc1ccccc1)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 16 K=2.7 ddG=0.00
+pandey_4S-hyp,4S-hyp,OMe,CC(=O)N9C[CH:4](O)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 4 K=2.7 ddG=0.00
+"pandey_4,4-F2","4,4-F2",OMe,CC(=O)N9CC(F)(F)C[CH:2]9C(=O)OC,0,2:S,pandey2013 TYXN cmpd 101 K=2.6 ddG=0.02
+pandey_4S-OTs,4S-OTs,OMe,CC(=O)N9C[CH:4](OS(=O)(=O)c1ccc(C)cc1)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 8 K=2.4 ddG=0.07
+pandey_4S-maleinyl ester,4S-maleinyl ester,OMe,CC(=O)N9C[CH:4](OC(=O)/C=C\C(=O)O)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 69 K=2.2 ddG=0.12
+pandey_4R-SO2Ph,4R-SO2Ph,OMe,CC(=O)N9C[CH:4](S(=O)(=O)c1ccccc1)C[CH:2]9C(=O)OC,0,2:S;4:R,pandey2013 TYXN cmpd 94 K=2.2 ddG=0.12
+pandey_4S-chloro,4S-chloro,OMe,CC(=O)N9C[CH:4](Cl)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 53 K=2.1 ddG=0.15
+"pandey_4S-(O(2,6-CH3)2Ph)","4S-(O(2,6-CH3)2Ph)",OMe,CC(=O)N9C[CH:4](Oc1c(C)cccc1C)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 32 K=2.1 ddG=0.15
+pandey_4S-ONs,4S-ONs,OMe,CC(=O)N9C[CH:4](OS(=O)(=O)c1ccc([N+](=O)[O-])cc1)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 10 K=2.0 ddG=0.18
+pandey_4S-OC6F5,4S-OC6F5,OMe,CC(=O)N9C[CH:4](Oc1c(F)c(F)c(F)c(F)c1F)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 34 K=1.9 ddG=0.21
+pandey_4S-OMst,4S-OMst,OMe,CC(=O)N9C[CH:4](OS(=O)(=O)c1c(C)cc(C)cc1C)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 14 K=1.9 ddG=0.21
+pandey_4S-OBzCF3,4S-OBzCF3,OMe,CC(=O)N9C[CH:4](OC(=O)c1ccc(C(F)(F)F)cc1)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 28 K=1.9 ddG=0.21
+pandey_4S-OPO3Et2,4S-OPO3Et2,OMe,CC(=O)N9C[CH:4](OP(=O)(OCC)OCC)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 100 K=1.8 ddG=0.24
+pandey_4S-OBzNO2,4S-OBzNO2,OMe,CC(=O)N9C[CH:4](OC(=O)c1ccc([N+](=O)[O-])cc1)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 2 K=1.8 ddG=0.24
+pandey_4S-azido,4S-azido,OMe,CC(=O)N9C[CH:4](N=[N+]=[N-])C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 21 K=1.8 ddG=0.24
+pandey_4S-succinyl ester,4S-succinyl ester,OMe,CC(=O)N9C[CH:4](OC(=O)CCC(=O)O)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 67 K=1.8 ddG=0.24
+pandey_4S-OPhCN,4S-OPhCN,OMe,CC(=O)N9C[CH:4](Oc1ccc(C#N)cc1)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 36 K=1.7 ddG=0.27
+pandey_4S-OPh,4S-OPh,OMe,CC(=O)N9C[CH:4](Oc1ccccc1)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 30 K=1.7 ddG=0.27
+pandey_4S-flp,4S-flp,OMe,CC(=O)N9C[CH:4](F)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 26 K=1.5 ddG=0.35
+pandey_4S-OMs,4S-OMs,OMe,CC(=O)N9C[CH:4](OS(C)(=O)=O)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 6 K=1.5 ddG=0.35
+pandey_4S-OAc,4S-OAc,OMe,CC(=O)N9C[CH:4](OC(C)=O)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 59 K=1.4 ddG=0.39
+pandey_4S-OC(O)CH2N3,4S-OC(O)CH2N3,OMe,CC(=O)N9C[CH:4](OC(=O)CN=[N+]=[N-])C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 84 K=1.3 ddG=0.43
+pandey_4S-O-pivaloyl,4S-O-pivaloyl,OMe,CC(=O)N9C[CH:4](OC(=O)C(C)(C)C)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 61 K=1.3 ddG=0.43
+pandey_4S-OC(CF3)3,4S-OC(CF3)3,OMe,CC(=O)N9C[CH:4](OC(C(F)(F)F)(C(F)(F)F)C(F)(F)F)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 56 K=1.2 ddG=0.48
+pandey_4S-hydroxyphthalimide,4S-hydroxyphthalimide,OMe,CC(=O)N9C[CH:4](ON1C(=O)c2ccccc2C1=O)C[CH:2]9C(=O)OC,0,2:S;4:S,pandey2013 TYXN cmpd 51 K=1.0 ddG=0.59

@@ -53,7 +53,8 @@ the name of their heavy atom (`HN`, `HCA`, `HCB1`, `HCB2`).
 
 ## Output
 
-All rows have a `record` column. In JSON, the records are grouped by this kind.
+All rows have a `record` column. In JSON, the records are grouped by this kind and
+stored next to the fields read by the IQA Viewer (see below).
 
 | Record | Content |
 |---|---|
@@ -66,3 +67,21 @@ All rows have a `record` column. In JSON, the records are grouped by this kind.
 Energies are in kcal/mol, charges in e, dipoles in Debye and distances in Å. Group sums
 include, for atom pairs beyond the cutoff, the point-charge interaction
 q_A q_B / R_AB as `v_cl` and `e_inter`, with `v_xc` = 0.
+
+## IQA Viewer
+
+[IQA Viewer](https://iqa-viewer-lemon.vercel.app/): 
+Inference and visualization of MIQA predictions. Structures can be loaded directly from PubChem or the PDB, also .xyz and .pdb files can be uploaded for running prediction and visualizaiton.
+
+A JSON output file can be used as input there to see the
+prediction in 3D. Besides the record lists, the file carries the viewer's fields, for
+the whole structure regardless of `--select`, in the viewer's units:
+
+| Field | Content |
+|---|---|
+| `name`, `formula`, `atomCount` | structure name, Hill formula, number of atoms |
+| `pos`, `atomic_numbers` | coordinates (Å) and atomic numbers |
+| `E_IQA_A` | atomic total energy E_intra(A) + Σ_B E_inter(A,B)/2 over the pairs in `edges` (Hartree) |
+| `q_A` | atomic charges (e) |
+| `Mu_A`, `Mu_A_mag` | atomic dipoles and their norms (e·Bohr) |
+| `edges` | pairs within the 6 Å cutoff, once each with `src` < `dst`: `E_inter` is half the pair energy, E_inter(A,B)/2 (Hartree), and `distance` (Å) |

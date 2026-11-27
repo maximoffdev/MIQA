@@ -13,12 +13,15 @@ if TYPE_CHECKING:
 
 pytest.importorskip("openbabel")
 
+from fairchem.core.calculate.iqa_pipeline import DEBYE_PER_AU, MIQAPrediction
 from fairchem.core.calculate.miqa_inference import (
     AtomLabel,
     read_structure,
     select,
+    viewer_molecule,
     write_records,
 )
+from fairchem.core.datasets.iqa_pkl_dataset import Ht_to_eV
 
 # crambin (PDB 1EJG) Tyr44-Ala45-Asn46, the C-terminal tripeptide, without hydrogens
 TRIPEPTIDE = """\
@@ -191,3 +194,58 @@ def test_write_records(tmp_path: Path) -> None:
     assert [r["record"] for r in rows] == ["structure", "atom", "pair"]
     assert rows[2]["v_xc"] == "-100.0"
     assert rows[0]["v_xc"] == ""
+
+
+def test_viewer_molecule(tmp_path: Path) -> None:
+    """JSON output carries the IQA Viewer's molecule fields (Hartree, e*Bohr, half pair
+    energies), from which the viewer recovers e_intra."""
+    path = write(tmp_path, "w.xyz", WATER.format(charge=0))
+    structure = read_structure(path, None, None)
+    n_pairs = 2  # O-H1, O-H2; H1-H2 left out as if beyond the cutoff
+    pairs = np.array([[0, 1], [0, 2]])
+    pred = MIQAPrediction(
+        atomic_numbers=structure.atoms.numbers,
+        positions=structure.atoms.positions,
+        total_charge=0,
+        charges=np.array([-1.1, 0.55, 0.55]),
+        charge_shift=0.0,
+        atomic_dipoles=np.array([[0.0, 0.0, 0.3], [0.1, 0.0, 0.0], [0.0, 0.1, 0.0]]),
+        e_intra=np.array([-2000.0, -5.0, -5.0]),
+        kinetic=np.zeros(3),
+        vne_aa=np.zeros(3),
+        vee_c_aa=np.zeros(3),
+        vee_x_aa=np.zeros(3),
+        pairs=pairs,
+        distances=np.array([0.96, 0.96]),
+        e_inter=np.array([-20.0, -18.0]),
+        v_ne_en=np.zeros(n_pairs),
+        v_nn=np.zeros(n_pairs),
+        v_ee_c=np.zeros(n_pairs),
+        v_ee_x=np.zeros(n_pairs),
+    )
+    mol = viewer_molecule(structure, pred)
+    assert mol["name"] == "w"
+    assert mol["formula"] == "H2O"
+    assert mol["atomCount"] == 3
+    for key in ("pos", "atomic_numbers", "E_IQA_A", "q_A", "Mu_A", "Mu_A_mag"):
+        assert len(mol[key]) == 3
+    assert mol["atomic_numbers"] == [8, 1, 1]
+    ev = Ht_to_eV(1.0)
+    assert mol["edges"] == [
+        {"src": 0, "dst": 1, "E_inter": -10.0 / ev, "distance": 0.96},
+        {"src": 0, "dst": 2, "E_inter": -9.0 / ev, "distance": 0.96},
+    ]
+    np.testing.assert_allclose(mol["E_IQA_A"], np.array([-2019.0, -15.0, -14.0]) / ev)
+    # the viewer's E_intra(A) = E_IQA(A) - sum of the atom's edge E_inter
+    e_intra = np.array(mol["E_IQA_A"])
+    for edge in mol["edges"]:
+        e_intra[edge["src"]] -= edge["E_inter"]
+        e_intra[edge["dst"]] -= edge["E_inter"]
+    np.testing.assert_allclose(e_intra * ev, pred.e_intra)
+    np.testing.assert_allclose(mol["Mu_A"][0], [0.0, 0.0, 0.3 / DEBYE_PER_AU])
+    np.testing.assert_allclose(mol["Mu_A_mag"][1], 0.1 / DEBYE_PER_AU)
+
+    write_records([{"record": "atom", "a": "O0"}], tmp_path / "w.json", "json", mol)
+    data = json.loads((tmp_path / "w.json").read_text())
+    assert data["atom"] == [{"a": "O0"}]
+    assert {k: data[k] for k in mol} == mol

@@ -5,6 +5,7 @@
         --select A:5-7 --group "O4=A:4@O" --group "C5=A:5@C"
     python inference/miqa_predict.py structures/ --out predictions/
 
+JSON output also loads in the IQA Viewer (https://iqa-viewer-lemon.vercel.app/).
 Needs MIQA_CHECKPOINT_DIR (the directory of the paper model runs). See README.md.
 """
 
@@ -19,6 +20,7 @@ from fairchem.core.calculate.miqa_inference import (
     prediction_records,
     read_structure,
     select,
+    viewer_molecule,
     write_records,
 )
 from fairchem.core.calculate.paper_models import paper_checkpoints
@@ -71,7 +73,8 @@ for path in paths:
         {name: select(spec, structure.labels) for name, spec in groups.items()},
     )
     out = args.out / f"{path.stem}.{args.format}" if args.input.is_dir() else args.out
-    write_records(records, out, args.format)
+    molecule = viewer_molecule(structure, prediction) if args.format == "json" else None
+    write_records(records, out, args.format, molecule)
     print(
         f"{path.name}: {len(structure.labels)} atoms, charge {structure.total_charge}, "
         f"{model} charge model -> {out}"

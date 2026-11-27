@@ -10,6 +10,9 @@ structure; selections and groups only filter and aggregate the output.
 Energies in kcal/mol, charges in e, atomic dipoles in Debye, distances in Angstrom.
 Pair rows are the pairs within the subterm model's cutoff; group sums include the
 point-charge tail beyond it (``MIQAPrediction.pair_terms``).
+
+JSON output is also an IQA Viewer molecule file (``viewer_molecule``): the viewer's
+fields in its units (Hartree, e*Bohr), next to the record lists.
 """
 
 from __future__ import annotations
@@ -28,11 +31,13 @@ from ase.io import read
 from openbabel import openbabel as ob
 
 from fairchem.core.calculate.iqa_pipeline import (
+    DEBYE_PER_AU,
     KCAL_PER_EV,
     MIQAPrediction,
     fragment_interaction,
 )
 from fairchem.core.calculate.protein_models import read_pdb as read_pdb_atoms
+from fairchem.core.datasets.iqa_pkl_dataset import Ht_to_eV
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -405,9 +410,54 @@ def prediction_records(
     )
 
 
-def write_records(records: list[Record], path: Path, fmt: OutputFormat) -> None:
+def viewer_molecule(structure: Structure, pred: MIQAPrediction) -> dict:
+    """The whole structure in the molecule-file format of the IQA Viewer
+    (https://iqa-viewer-lemon.vercel.app/), independent of any selection.
+
+    Energies in Hartree, dipoles in e*Bohr, positions and distances in Angstrom.
+    ``edges`` are the pairs within the subterm model's cutoff, once each (src < dst),
+    with the half pair energy E_inter(A,B)/2 per directed edge; ``E_IQA_A`` is the
+    atomic total E_intra(A) + sum_B E_inter(A,B)/2 over these pairs, so the viewer's
+    E_intra = E_IQA_A - sum of the atom's edge values is ``e_intra`` exactly.
+    """
+    ev_per_hartree = Ht_to_eV(1.0)
+    half_inter = pred.e_inter / 2
+    e_iqa = pred.e_intra.copy()
+    np.add.at(e_iqa, pred.pairs[:, 0], half_inter)
+    np.add.at(e_iqa, pred.pairs[:, 1], half_inter)
+    dipoles = pred.atomic_dipoles / DEBYE_PER_AU
+    return {
+        "name": structure.name,
+        "formula": structure.atoms.get_chemical_formula("hill"),
+        "atomCount": len(structure.labels),
+        "pos": pred.positions.tolist(),
+        "atomic_numbers": [int(z) for z in pred.atomic_numbers],
+        "E_IQA_A": (e_iqa / ev_per_hartree).tolist(),
+        "q_A": pred.charges.tolist(),
+        "Mu_A": dipoles.tolist(),
+        "Mu_A_mag": np.linalg.norm(dipoles, axis=1).tolist(),
+        "edges": [
+            {
+                "src": int(i),
+                "dst": int(j),
+                "E_inter": float(e) / ev_per_hartree,
+                "distance": float(d),
+            }
+            for (i, j), e, d in zip(pred.pairs, half_inter, pred.distances)
+        ],
+    }
+
+
+def write_records(
+    records: list[Record],
+    path: Path,
+    fmt: OutputFormat,
+    molecule: dict | None = None,
+) -> None:
     """CSV: one row per record, the ``record`` column tells structure, atom, pair, group
-    and group_pair rows apart. JSON: the records grouped by kind."""
+    and group_pair rows apart. JSON: the records grouped by kind, after the fields of
+    ``molecule`` (``viewer_molecule``) if given, so that the IQA Viewer reads the
+    file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if fmt == "csv":
         columns = list(
@@ -423,4 +473,4 @@ def write_records(records: list[Record], path: Path, fmt: OutputFormat) -> None:
         by_kind.setdefault(str(r["record"]), []).append(
             {k: v for k, v in r.items() if k != "record"}
         )
-    path.write_text(json.dumps(by_kind, indent=1))
+    path.write_text(json.dumps((molecule or {}) | by_kind, indent=1))

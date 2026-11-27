@@ -10,12 +10,15 @@ and proteins with graph neural networks. For each structure it returns
   (V_cl) and exchange-correlation (V_ee^X) parts.
 
 The models are trained on DFT-IQA labels at M06-2X/jun-cc-pVDZ (Gaussian 16, AIMAll).
-The [IQA Viewer](https://iqa-viewer-lemon.vercel.app/) runs the same models in the
-browser and displays the decomposition in 3D; it also reads the JSON files written by
-`inference/miqa_predict.py`.
+
 The code is a fork of [fairchem](https://github.com/facebookresearch/fairchem) v2: the
 models use the eSCN-MD backbone of UMA with IQA-specific output heads and are trained
 from scratch.
+
+## IQA Viewer
+The [IQA Viewer](https://iqa-viewer-lemon.vercel.app/) runs the same models in the
+browser and displays the decomposition in 3D. It also reads the JSON files written by
+`inference/miqa_predict.py`.
 
 ## Installation
 

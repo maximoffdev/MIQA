@@ -1,0 +1,2 @@
+name,residue,c_terminus,smiles_template,total_charge,cip,series
+Ac-(4R)-Clp-OMe,(4R)-Clp,OMe,CC(=O)N1C[CH:4](Cl)C[CH:2]1C(=O)OC,0,2:S;4:R,phase4 preorganization

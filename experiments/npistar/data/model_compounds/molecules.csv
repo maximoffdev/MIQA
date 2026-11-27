@@ -1,0 +1,53 @@
+name,residue,c_terminus,smiles_template,total_charge,cip,series
+Ac-Pro-OH,Pro,OH,CC(=O)N1CC[CH2][CH:2]1C(=O)O,0,2:S,kubyshkin2016
+Ac-Pro-O(-),Pro,O(-),CC(=O)N1CC[CH2][CH:2]1C(=O)[O-],-1,2:S,kubyshkin2016
+Ac-Aze-OH,Aze,OH,CC(=O)N1C[CH2][CH:2]1C(=O)O,0,2:S,kubyshkin2016
+Ac-Aze-O(-),Aze,O(-),CC(=O)N1C[CH2][CH:2]1C(=O)[O-],-1,2:S,kubyshkin2016
+Ac-Pip-OH,Pip,OH,CC(=O)N1CCCC[CH:2]1C(=O)O,0,2:S,kubyshkin2016
+Ac-Pip-O(-),Pip,O(-),CC(=O)N1CCCC[CH:2]1C(=O)[O-],-1,2:S,kubyshkin2016
+Ac-Gly-OH,Gly,OH,CC(=O)NCC(=O)O,0,,kubyshkin2016
+Ac-Gly-O(-),Gly,O(-),CC(=O)NCC(=O)[O-],-1,,kubyshkin2016
+Ac-Sar-OH,Sar,OH,CC(=O)N(C)CC(=O)O,0,,kubyshkin2016
+Ac-Sar-O(-),Sar,O(-),CC(=O)N(C)CC(=O)[O-],-1,,kubyshkin2016
+Ac-Ala-OH,Ala,OH,CC(=O)N[CH:2](C)C(=O)O,0,2:S,kubyshkin2016
+Ac-Ala-O(-),Ala,O(-),CC(=O)N[CH:2](C)C(=O)[O-],-1,2:S,kubyshkin2016
+Ac-MeAla-OH,MeAla,OH,CC(=O)N(C)[CH:2](C)C(=O)O,0,2:S,kubyshkin2016
+Ac-MeAla-O(-),MeAla,O(-),CC(=O)N(C)[CH:2](C)C(=O)[O-],-1,2:S,kubyshkin2016
+Ac-Phe-OH,Phe,OH,CC(=O)N[CH:2](Cc1ccccc1)C(=O)O,0,2:S,kubyshkin2016
+Ac-Phe-O(-),Phe,O(-),CC(=O)N[CH:2](Cc1ccccc1)C(=O)[O-],-1,2:S,kubyshkin2016
+Ac-Val-OH,Val,OH,CC(=O)N[CH:2](C(C)C)C(=O)O,0,2:S,kubyshkin2016
+Ac-Val-O(-),Val,O(-),CC(=O)N[CH:2](C(C)C)C(=O)[O-],-1,2:S,kubyshkin2016
+Ac-Ile-OH,Ile,OH,CC(=O)N[CH:2]([CH:3](C)CC)C(=O)O,0,2:S;3:S,kubyshkin2016
+Ac-Ile-O(-),Ile,O(-),CC(=O)N[CH:2]([CH:3](C)CC)C(=O)[O-],-1,2:S;3:S,kubyshkin2016
+Ac-(4R)-Flp-OH,(4R)-Flp,OH,CC(=O)N1C[CH:4](F)C[CH:2]1C(=O)O,0,2:S;4:R,kubyshkin2016
+Ac-(4R)-Flp-O(-),(4R)-Flp,O(-),CC(=O)N1C[CH:4](F)C[CH:2]1C(=O)[O-],-1,2:S;4:R,kubyshkin2016
+Ac-(4S)-flp-OH,(4S)-flp,OH,CC(=O)N1C[CH:4](F)C[CH:2]1C(=O)O,0,2:S;4:S,kubyshkin2016
+Ac-(4S)-flp-O(-),(4S)-flp,O(-),CC(=O)N1C[CH:4](F)C[CH:2]1C(=O)[O-],-1,2:S;4:S,kubyshkin2016
+Ac-(4R)-Hyp-OH,(4R)-Hyp,OH,CC(=O)N1C[CH:4](O)C[CH:2]1C(=O)O,0,2:S;4:R,kubyshkin2016
+Ac-(4R)-Hyp-O(-),(4R)-Hyp,O(-),CC(=O)N1C[CH:4](O)C[CH:2]1C(=O)[O-],-1,2:S;4:R,kubyshkin2016
+Ac-(4S)-hyp-OH,(4S)-hyp,OH,CC(=O)N1C[CH:4](O)C[CH:2]1C(=O)O,0,2:S;4:S,kubyshkin2016
+Ac-(4S)-hyp-O(-),(4S)-hyp,O(-),CC(=O)N1C[CH:4](O)C[CH:2]1C(=O)[O-],-1,2:S;4:S,kubyshkin2016
+Ac-(4S)-Mep-OH,(4S)-Mep,OH,CC(=O)N1C[CH:4](C)C[CH:2]1C(=O)O,0,2:S;4:S,kubyshkin2016
+Ac-(4S)-Mep-O(-),(4S)-Mep,O(-),CC(=O)N1C[CH:4](C)C[CH:2]1C(=O)[O-],-1,2:S;4:S,kubyshkin2016
+Ac-(4R)-Mep-OH,(4R)-Mep,OH,CC(=O)N1C[CH:4](C)C[CH:2]1C(=O)O,0,2:S;4:R,kubyshkin2016
+Ac-(4R)-Mep-O(-),(4R)-Mep,O(-),CC(=O)N1C[CH:4](C)C[CH:2]1C(=O)[O-],-1,2:S;4:R,kubyshkin2016
+"Ac-4,4-F2Pro-OH","4,4-F2Pro",OH,CC(=O)N1CC(F)(F)C[CH:2]1C(=O)O,0,2:S,kubyshkin2016
+"Ac-4,4-F2Pro-O(-)","4,4-F2Pro",O(-),CC(=O)N1CC(F)(F)C[CH:2]1C(=O)[O-],-1,2:S,kubyshkin2016
+Ac-(4S)-TfmPro-OH,(4S)-TfmPro,OH,CC(=O)N1C[CH:4](C(F)(F)F)C[CH:2]1C(=O)O,0,2:S;4:S,kubyshkin2016
+Ac-(4S)-TfmPro-O(-),(4S)-TfmPro,O(-),CC(=O)N1C[CH:4](C(F)(F)F)C[CH:2]1C(=O)[O-],-1,2:S;4:S,kubyshkin2016
+Ac-Pro-OMe,Pro,OMe,CC(=O)N1CC[CH2][CH:2]1C(=O)OC,0,2:S,kubyshkin2016/kotch2008/derider2002
+Ac-Sar-OMe,Sar,OMe,CC(=O)N(C)CC(=O)OC,0,,kubyshkin2016/kotch2008/derider2002
+Ac-(4R)-Flp-OMe,(4R)-Flp,OMe,CC(=O)N1C[CH:4](F)C[CH:2]1C(=O)OC,0,2:S;4:R,kubyshkin2016/kotch2008/derider2002
+Ac-(4S)-flp-OMe,(4S)-flp,OMe,CC(=O)N1C[CH:4](F)C[CH:2]1C(=O)OC,0,2:S;4:S,kubyshkin2016/kotch2008/derider2002
+Ac-(4R)-Hyp-OMe,(4R)-Hyp,OMe,CC(=O)N1C[CH:4](O)C[CH:2]1C(=O)OC,0,2:S;4:R,kubyshkin2016/kotch2008/derider2002
+Ac-(4S)-hyp-OMe,(4S)-hyp,OMe,CC(=O)N1C[CH:4](O)C[CH:2]1C(=O)OC,0,2:S;4:S,kubyshkin2016/kotch2008/derider2002
+Ac-(4S)-Mep-OMe,(4S)-Mep,OMe,CC(=O)N1C[CH:4](C)C[CH:2]1C(=O)OC,0,2:S;4:S,kubyshkin2016/kotch2008/derider2002
+Ac-(4R)-Mep-OMe,(4R)-Mep,OMe,CC(=O)N1C[CH:4](C)C[CH:2]1C(=O)OC,0,2:S;4:R,kubyshkin2016/kotch2008/derider2002
+"Ac-4,4-F2Pro-OMe","4,4-F2Pro",OMe,CC(=O)N1CC(F)(F)C[CH:2]1C(=O)OC,0,2:S,kubyshkin2016/kotch2008/derider2002
+Ac-(4S)-TfmPro-OMe,(4S)-TfmPro,OMe,CC(=O)N1C[CH:4](C(F)(F)F)C[CH:2]1C(=O)OC,0,2:S;4:S,kubyshkin2016/kotch2008/derider2002
+Ac-(4R)-Mop-OMe,(4R)-Mop,OMe,CC(=O)N1C[CH:4](OC)C[CH:2]1C(=O)OC,0,2:S;4:R,kubyshkin2016/kotch2008/derider2002
+thioAc-Pro-OMe,Pro,OMe,CC(=S)N1CC[CH2][CH:2]1C(=O)OC,0,2:S,newberry2013 cmpd2
+Ac-Pro-NMe2,Pro,NMe2,CC(=O)N1CC[CH2][CH:2]1C(=O)N(C)C,0,2:S,newberry2013 cmpd3
+thioAc-Pro-NMe2,Pro,NMe2,CC(=S)N1CC[CH2][CH:2]1C(=O)N(C)C,0,2:S,newberry2013 cmpd4
+Ac-Pro-C(S)NMe2,Pro,C(S)NMe2,CC(=O)N1CC[CH2][CH:2]1C(=S)N(C)C,0,2:S,newberry2013 cmpd5
+thioAc-Pro-C(S)NMe2,Pro,C(S)NMe2,CC(=S)N1CC[CH2][CH:2]1C(=S)N(C)C,0,2:S,newberry2013 cmpd6

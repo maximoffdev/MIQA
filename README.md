@@ -1,170 +1,125 @@
-<h1 align="center">
+# MIQA
 
-<p align="center">
-  <img width="559" height="200" src="https://github.com/user-attachments/assets/25cd752c-3c56-469d-8524-4e493646f6b2"?
-</p>
+MIQA predicts the Interacting Quantum Atoms (IQA) energy decomposition of molecules
+and proteins with graph neural networks. For each structure it returns
 
-</h1>
+- QTAIM atomic charges q(A) and atomic dipoles,
+- the intra-atomic energy of every atom and its parts (kinetic energy, nuclear
+  attraction, classical and exchange-correlation electron repulsion),
+- for every atom pair within 6 Å: the interaction energy E_inter and its classical
+  (V_cl) and exchange-correlation (V_ee^X) parts.
 
-<h4 align="center">
-
-![tests](https://github.com/facebookresearch/fairchem/actions/workflows/test.yml/badge.svg?branch=main&event=push)
-![PyPI - Version](https://img.shields.io/pypi/v/fairchem-core)
-![Static Badge](https://img.shields.io/badge/python-3.10%2B-blue)
-[![codecov](https://codecov.io/gh/facebookresearch/fairchem/graph/badge.svg)](https://codecov.io/gh/facebookresearch/fairchem)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15587498.svg)](https://doi.org/10.5281/zenodo.15587498)
-
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new/facebookresearch/fairchem?quickstart=1)
-
-</h4>
-
-# `fairchem` by the FAIR Chemistry team
-
-`fairchem` is the [FAIR](https://ai.meta.com/research/) Chemistry's centralized repository of all its data, models,
-demos, and application efforts for materials science and quantum chemistry.
-
-> :warning: **FAIRChem version 2 is a breaking change from version 1 and is not compatible with our previous pretrained models and code.**
-> If you want to use an older model or code from version 1 you will need to install [version 1](https://pypi.org/project/fairchem-core/1.10.0/),
-> as detailed [here](#looking-for-fairchem-v1-models-and-code).
-
-> :warning: Some of the docs and new features in FAIRChem version 2 are still being updated so you may see some changes over the next few weeks. Check back here for the latest instructions. Thank you for your patience!
-
-## Read our latest release post!
-Read about the [UMA model and OMol25 dataset](https://ai.meta.com/blog/meta-fair-science-new-open-source-releases/) release.
-
-[![Meta FAIR Science Release](https://github.com/user-attachments/assets/acddd09b-ed6f-4d05-9a4b-9ba5e2301150)](https://ai.meta.com/blog/meta-fair-science-new-open-source-releases/?ref=shareable)
-
-## Try the demo!
-If you want to explore model capabilities check out our
-[educational demo](https://facebook-fairchem-uma-demo.hf.space/)
-
-[![Educational Demo](https://github.com/user-attachments/assets/7005d1bb-4459-403d-b299-d41fdd8c48ec)](https://facebook-fairchem-uma-demo.hf.space/)
+The models are trained on DFT-IQA labels at M06-2X/jun-cc-pVDZ (Gaussian 16, AIMAll).
+The code is a fork of [fairchem](https://github.com/facebookresearch/fairchem) v2: the
+models use the eSCN-MD backbone of UMA with IQA-specific output heads and are trained
+from scratch.
 
 ## Installation
-Although not required, we highly recommend installing using a package manager and virtualenv such as [uv](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer), it is much faster and better at resolving dependencies than standalone pip.
 
-Install fairchem-core using pip
 ```bash
-pip install fairchem-core
+git clone <this repository>
+cd fairchem
+pip install -e packages/fairchem-core
+pip install openbabel-wheel   # protonation of PDB input
 ```
 
-If you want to contribute or make modifications to the code, clone the repo and install in edit mode
-```bash
-git clone git@github.com:facebookresearch/fairchem.git
+`experiments/npistar/environment/miqa.yml` pins the environment used for the paper
+(Python 3.12); install the repository into it with the `pip install -e` line above.
 
-pip install -e fairchem/packages/fairchem-core[dev]
+## Models
+
+| Model | Predicts | Training config |
+|---|---|---|
+| subterms | intra-atomic and pairwise IQA terms | `iqa_subterm_fractions_so2gate_triangle_attnnodes_closure_6A` |
+| charge, conditioned on the total charge | q(A); for small molecules | `iqa_charge_fulltrain_so2head_triangle` |
+| charge, unconditioned | q(A); for peptides and proteins | `iqa_charge_nochg_fulltrain_so2head_triangle` |
+| dipole | atomic dipoles | `iqa_dipole_atomchg_sigma0p05_6A_so2head_triangle` |
+
+The subterm and dipole models take the predicted charges as input, so a prediction
+runs a charge model first. Trained elements: H, C, N, O, F, P, S, Cl.
+
+Weights: download link added on publication. Set `MIQA_CHECKPOINT_DIR` to the folder
+that contains the four run directories (`<run>/checkpoints/best_val_checkpoint/inference_ckpt.pt`,
+run names in `src/fairchem/core/calculate/paper_models.py`).
+
+## Prediction
+
+Command line, for `.xyz` (total charge as `charge=<int>` in the comment line) and
+`.pdb` (protonated with Open Babel), single files or directories:
+
+```bash
+python inference/miqa_predict.py inference/example.xyz --out example.csv
+python inference/miqa_predict.py protein.pdb --out protein.json --format json \
+    --select "A:44-46" --group "CO45=A:45@C+O" --group "CO46=A:46@C+O"
 ```
 
-## Quick Start
-The easiest way to use pretrained models is via the [ASE](https://wiki.fysik.dtu.dk/ase/) `FAIRChemCalculator`.
-A single uma model can be used for a wide range of applications in chemistry and materials science by picking the
-appropriate task name for domain specific prediction.
+Output, selections and groups are described in `inference/README.md`.
 
-### Instantiate a calculator from a pretrained model
-Make sure you have a Hugging Face account, have already applied for model access to the
-[UMA model repository](https://huggingface.co/facebook/UMA), and have logged in to Hugging Face using an access token.
-You can use the following to save an auth token,
-```bash
-huggingface-cli login
+Python:
+
+```python
+from ase.build import molecule
+
+from fairchem.core.calculate.iqa_pipeline import KCAL_PER_EV, MIQAPipeline
+from fairchem.core.calculate.paper_models import paper_checkpoints
+
+pipeline = MIQAPipeline(paper_checkpoints("conditioned"), device="cpu")
+prediction = pipeline.predict(molecule("CH3CONH2"), total_charge=0)
+prediction.charges                            # q(A) in e
+e_inter, v_cl, v_xc = prediction.pair_terms(1, 2)
+print(v_xc * KCAL_PER_EV)                     # V_ee^X of the C-N pair, kcal/mol
 ```
 
-Models are referenced by their name, below are the currently supported models:
+`MIQAPrediction` (in `src/fairchem/core/calculate/iqa_pipeline.py`) holds all per-atom
+and per-pair terms in eV; `fragment_interaction` sums them between two groups of atoms.
 
-| Model Name | Description |
+## Training
+
+Training data are one `.pkl` file per molecule with positions, atomic numbers and the
+AIMAll terms (format in `src/fairchem/core/datasets/iqa_pkl_dataset.py`), split into
+`train/` and `val/` folders. With `MIQA_DATA_DIR` pointing to that folder and
+`MIQA_RUN_DIR` to an output folder:
+
+```bash
+fairchem -c configs/uma/training_release/iqa_charge_fulltrain_so2head_triangle.yaml
+```
+
+The base configs default to `cluster/leipzig_cluster.yaml` (SLURM, 4 GPUs);
+`cluster=local` runs a small local test. Copy one of them for another cluster.
+Element references are in `configs/uma/training_release/element_refs/`
+(computed with `src/fairchem/core/scripts/iqa_isolated_atom_refs.py`); target
+normalizers come from `src/fairchem/core/scripts/iqa_compute_normalizers.py`.
+
+## Repository
+
+| Path | Content |
 |---|---|
-| uma-s-1p1 | Latest version of the UMA small model, fastest of the UMA models while still SOTA on most benchmarks (6.6M/150M active/total params) |
-| uma-m-1p1 | Best in class UMA model across all metrics, but slower and more memory intensive than uma-s (50M/1.4B active/total params) |
+| `src/fairchem/core/models/uma/escn_md.py` | IQA output heads (charge, dipole, intra-atomic and pair terms) |
+| `src/fairchem/core/models/uma/nn/` | triangle attention, SO(2) heads, fraction closure |
+| `src/fairchem/core/datasets/iqa_pkl_dataset.py` | IQA data set |
+| `src/fairchem/core/calculate/` | inference pipeline (`iqa_pipeline.py`, `miqa_inference.py`, `paper_models.py`) |
+| `configs/uma/training_release/iqa_*.yaml` | training configs |
+| `inference/` | command-line prediction and example |
+| `experiments/npistar/` | backbone n→π\* study of the paper (pipeline, data, results, figures; own README) |
+| `tests/core/` | tests of the IQA heads, data set, references, metrics and inference |
 
-### Set the task for your application and calculate
+Tests (need the `dev` and `extras` dependencies):
 
-- **oc20:** use this for catalysis
-- **omat:** use this for inorganic materials
-- **omol:** use this for molecules
-- **odac:** use this for MOFs
-- **omc:** use this for molecular crystals
-
-#### Relax an adsorbate on a catalytic surface,
-```python
-from ase.build import fcc100, add_adsorbate, molecule
-from ase.optimize import LBFGS
-from fairchem.core import pretrained_mlip, FAIRChemCalculator
-
-predictor = pretrained_mlip.get_predict_unit("uma-s-1p1", device="cuda")
-calc = FAIRChemCalculator(predictor, task_name="oc20")
-
-# Set up your system as an ASE atoms object
-slab = fcc100("Cu", (3, 3, 3), vacuum=8, periodic=True)
-adsorbate = molecule("CO")
-add_adsorbate(slab, adsorbate, 2.0, "bridge")
-
-slab.calc = calc
-
-# Set up LBFGS dynamics object
-opt = LBFGS(slab)
-opt.run(0.05, 100)
+```bash
+pip install -e "packages/fairchem-core[dev,extras]"
+pytest tests/core/models/uma/test_iqa_heads.py tests/core/datasets/test_iqa_pkl_dataset.py \
+    tests/core/calculate/test_miqa_inference.py
 ```
 
-#### Relax an inorganic crystal,
-```python
-from ase.build import bulk
-from ase.optimize import FIRE
-from ase.filters import FrechetCellFilter
-from fairchem.core import pretrained_mlip, FAIRChemCalculator
+## License
 
-predictor = pretrained_mlip.get_predict_unit("uma-s-1p1", device="cuda")
-calc = FAIRChemCalculator(predictor, task_name="omat")
+The code is MIT-licensed (`LICENSE.md`, inherited from fairchem). The experiments use
+the UMA model for geometry optimization; its weights are under the FAIR Chemistry
+License and are downloaded from Hugging Face after accepting it. OMol25 data are under
+CC BY 4.0.
 
-atoms = bulk("Fe")
-atoms.calc = calc
+## Citation
 
-opt = LBFGS(FrechetCellFilter(atoms))
-opt.run(0.05, 100)
-```
-
-#### Run molecular MD,
-```python
-from ase import units
-from ase.io import Trajectory
-from ase.md.langevin import Langevin
-from ase.build import molecule
-from fairchem.core import pretrained_mlip, FAIRChemCalculator
-
-predictor = pretrained_mlip.get_predict_unit("uma-s-1p1", device="cuda")
-calc = FAIRChemCalculator(predictor, task_name="omol")
-
-atoms = molecule("H2O")
-atoms.calc = calc
-
-dyn = Langevin(
-    atoms,
-    timestep=0.1 * units.fs,
-    temperature_K=400,
-    friction=0.001 / units.fs,
-)
-trajectory = Trajectory("my_md.traj", "w", atoms)
-dyn.attach(trajectory.write, interval=1)
-dyn.run(steps=1000)
-```
-
-#### Calculate a spin gap,
-```python
-from ase.build import molecule
-from fairchem.core import pretrained_mlip, FAIRChemCalculator
-
-predictor = pretrained_mlip.get_predict_unit("uma-s-1p1", device="cuda")
-
-#  singlet CH2
-singlet = molecule("CH2_s1A1d")
-singlet.info.update({"spin": 1, "charge": 0})
-singlet.calc = FAIRChemCalculator(predictor, task_name="omol")
-
-#  triplet CH2
-triplet = molecule("CH2_s3B1d")
-triplet.info.update({"spin": 3, "charge": 0})
-triplet.calc = FAIRChemCalculator(predictor, task_name="omol")
-
-triplet.get_potential_energy() - singlet.get_potential_energy()
-```
-
-### LICENSE
-`fairchem` is available under a [MIT License](LICENSE.md). Models/checkpoint licenses vary by application area.
+Hoffmann, M. et al. A Quantum Lens on Molecular Design: A Machine-Learned Energy
+Function from Interacting Quantum Atoms. Preprint at
+https://doi.org/10.64898/2026.03.03.709242 (2026).

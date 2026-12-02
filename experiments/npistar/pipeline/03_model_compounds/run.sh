@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fig. 8c, Table 2, Supplementary Fig. S1: model compounds vs measured K_trans/cis.
+# Fig. 6c, SI Table 2, SI Fig. 22: model compounds vs measured K_trans/cis.
 # Compute part; the analysis (trans_minus_cis_*.py, dependent_correlations.py) runs in
 # ../run_analysis.sh because dependent_correlations.py also needs 04_explicit_water.
 source "$(dirname "$0")/../common.sh"

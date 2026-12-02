@@ -2,7 +2,7 @@
 (run in the prep environment, python -I).
 
 Every point is one geometry of one series (validation_series.py), centred on the series
-mean; colour = source (peptide conformers, S66x8 dimer scans). Statistics as in Table 1.
+mean; colour = source (peptide conformers, S66x8 dimer scans). Statistics as in SI Table 1.
 Writes figures/fig_si_series.{pdf,png} and figures/source_data/si_series.csv.
 """
 

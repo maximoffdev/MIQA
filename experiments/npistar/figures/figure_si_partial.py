@@ -2,7 +2,7 @@
 (run in the prep environment, python -I).
 
 Residuals of E(2), -V_ee^X and -V_cl after linear regression on d, d^2 and theta
-(partial_correlation.py), for the 70 Bartlett 2013 fragments of Fig. 8b. Writes
+(partial_correlation.py), for the 70 Bartlett 2013 fragments of Fig. 6b. Writes
 figures/fig_si_partial.{pdf,png} and figures/source_data/si_partial.csv.
 """
 

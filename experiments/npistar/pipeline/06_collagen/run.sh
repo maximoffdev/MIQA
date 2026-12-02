@@ -1,5 +1,5 @@
 #!/bin/bash
-# Collagen and fluoroprolines (Supplementary Fig. S5). Needs the minima of
+# Collagen and fluoroprolines (SI Fig. 23a, b). Needs the minima of
 # 03_model_compounds for the free-residue pucker preferences.
 source "$(dirname "$0")/../common.sh"
 P=$W/phase4

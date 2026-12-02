@@ -1,13 +1,13 @@
 """Supplementary figure: atom pair vs C=X groups (run in the prep environment, python -I).
 
 a, b: O -> S substitution in the Newberry 2013 compounds 1-6, V_cl and V_ee^X between the
-two C=X groups (the level of Fig. 8c). c, d: at the atom-pair
+two C=X groups (the level of Fig. 6c). c, d: at the atom-pair
 level V_ee^X and V_cl co-vary where ring substituents mainly change the contact
 geometry (Ac-Xaa-OMe, Pandey prolines) and cannot be told apart
 (results/03_model_compounds/dependent_correlations.csv, part A, pair terms).
 
 UMA geometries, MIQA (conditioned charge model), Boltzmann-averaged trans - cis
-(results/03_model_compounds/trans_minus_cis_with_exp.csv, as in Fig. 8c). K_trans/cis in D2O from
+(results/03_model_compounds/trans_minus_cis_with_exp.csv, as in Fig. 6c). K_trans/cis in D2O from
 Newberry et al. 2013 (Ac-Pro-OMe: 4.6). a: electrostatic attraction of the contact atoms
 X(i-1)...C'(i); b: exchange-correlation between the two C=X groups.
 Writes figures/fig_si_thioamides.{pdf,png} and figures/source_data/si_thioamides.csv.

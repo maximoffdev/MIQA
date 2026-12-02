@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fig. 8d-f, Supplementary Fig. S4: backbone contacts in sub-Angstrom protein structures.
+# Fig. 6d-f, SI Fig. 23c, d: backbone contacts in sub-Angstrom protein structures.
 source "$(dirname "$0")/../common.sh"
 # 1. downloads: all X-ray entries <= 1.0 A (mmCIF + metadata) and the RCSB 30 % clusters
 prep "$SCRIPTS/npistar_fetch_pdb.py" --max-resolution 1.0 --out "$W/pdb_subA"

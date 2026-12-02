@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fig. 8b, Supplementary Fig. S2: MIQA vs NBO n->pi* energies of the Bartlett et al. 2013
+# Fig. 6b, SI Fig. 21: MIQA vs NBO n->pi* energies of the Bartlett et al. 2013
 # fragments, NBO at the MIQA level of theory (M06-2X/jun-cc-pVDZ).
 source "$(dirname "$0")/../common.sh"
 P=$EXP/pipeline/02_nbo_calibration
